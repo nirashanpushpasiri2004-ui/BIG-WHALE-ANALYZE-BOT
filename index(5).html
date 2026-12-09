@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIG WHALE FUTURES · ELITE TRADING WORKSPACE</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07111f;color:#eaf2ff;font-family:Arial,sans-serif}
+header{padding:18px 14px;text-align:center;background:#0d1b2e;border-bottom:1px solid #243b59}
+h1{font-size:21px;margin:0;color:#35c8ff}
+header p{font-size:12px;color:#9db2ce;margin:7px 0 0}
+main{max-width:1000px;margin:auto;padding:12px}
+.card{background:#101f33;border:1px solid #263e5c;border-radius:12px;padding:14px;margin:12px 0}
+h2{font-size:17px;margin:0 0 12px;color:#4bcfff}
+h3{font-size:14px;color:#b9d9ff;margin:14px 0 8px}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.field{flex:1;min-width:125px}
+label{display:block;font-size:12px;color:#a9bfd9;margin:8px 0 5px}
+input,select,button{width:100%;padding:12px;border-radius:8px;border:1px solid #385371;background:#081525;color:white;font-size:14px}
+button{background:#087dbb;border:0;font-weight:bold;cursor:pointer;margin-top:10px}
+button:disabled{opacity:.5}
+button.secondary{background:#29415e}
+.small{font-size:12px;color:#9eb3cc;line-height:1.5}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.stat{background:#0a192a;border:1px solid #263e5c;padding:10px;border-radius:8px}
+.stat span{display:block;color:#9eb3cc;font-size:11px}
+.stat b{display:block;font-size:18px;margin-top:5px}
+.green{color:#35df9b!important}.red{color:#ff6878!important}.yellow{color:#ffd166!important}
+#progress{height:8px;background:#26384d;border-radius:9px;overflow:hidden;margin:10px 0}
+#bar{height:100%;width:0;background:#23c5ff}
+.signal{background:#0a192a;border:1px solid #2c4562;padding:12px;border-radius:9px;margin:9px 0}
+.signal.buy{border-left:4px solid #21d69b}
+.signal.sell{border-left:4px solid #ff6174}
+.signal h3{margin:0 0 8px;font-size:16px}
+.details{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;font-size:12px}
+.details div{background:#10243a;padding:8px;border-radius:6px;overflow-wrap:anywhere}
+.signalOpen{width:100%;margin-top:12px;background:linear-gradient(135deg,#087dbb,#07558a);padding:13px;border:1px solid #36bdf0;letter-spacing:.5px;border-radius:9px}.signalOpen:active{transform:scale(.99)}#chartPage{max-width:1000px;margin:auto}#chartPage .card{margin-top:14px}#scannerPage{display:block}button{transition:filter .15s,transform .15s}button:active{filter:brightness(1.15)}
+#resetSignalsBtn{border:1px solid rgba(244,180,80,.4);color:#f4c36b;background:#241d12;padding:9px 12px;font-size:11px;font-weight:800;border-radius:9px;margin-top:7px}
+#resetSignalsBtn:active{filter:brightness(1.2)}
+.signal-action-row{display:flex;gap:8px;margin-top:7px;flex-wrap:wrap}
+.signal-action-row .action-btn{flex:1;min-width:135px;margin:0}
+#refreshScanBtn{border:1px solid rgba(54,189,240,.45);color:#69d4ff;background:#10283b;padding:9px 12px;font-size:11px;font-weight:800;border-radius:9px}
+#refreshScanBtn:active{filter:brightness(1.2)} #refreshScanBtn,#resetSignalsBtn{width:100%;min-width:0;min-height:44px;padding:10px 8px;margin:0;font-size:11px;font-weight:900;letter-spacing:.4px;border-radius:10px;box-sizing:border-box;white-space:nowrap}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:11px;min-width:760px}
+th,td{padding:9px 7px;border-bottom:1px solid #2b4059;text-align:left;white-space:nowrap}
+th{color:#69d4ff;background:#0a192a}
+#log{max-height:180px;overflow:auto;font-size:11px;color:#a9bfd9;line-height:1.6}
+#chart{height:360px;width:100%;border-radius:8px;overflow:hidden;background:#fff;border:1px solid #d7dde5;touch-action:none;overscroll-behavior:contain;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#chart svg{display:block;background:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+#chart .chart-loading,#chart .chart-error{background:#fff;color:#344054;padding:18px}
+.chartLevels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.level{background:#0a192a;padding:9px;border-radius:7px;font-size:11px;min-width:0}
+.level b{display:block;margin-top:5px;font-size:13px;overflow-wrap:anywhere}
+.tfbtn{width:auto;min-width:58px;padding:9px 12px;margin:4px 4px 8px 0}
+.tfbtn.active{background:#18a4dc}
+footer{text-align:center;color:#7189a5;font-size:11px;padding:20px}
+@media(min-width:650px){.statgrid{grid-template-columns:repeat(4,1fr)}.details{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:420px){.chartLevels{grid-template-columns:1fr 1fr 1fr}.level b{font-size:11px}}
+
+/* Professional black dashboard theme */
+body{background:#050608;color:#edf2f7;font-family:Inter,Arial,sans-serif}
+header{background:#080a0e;border-bottom:1px solid #202630;box-shadow:0 8px 30px #0008}
+h1{color:#f3f6fa;letter-spacing:1.5px;font-weight:800}
+header p,.small{color:#8994a3}
+main{max-width:1080px;padding:14px}
+.card{background:#0b0e13;border:1px solid #202630;border-radius:15px;box-shadow:0 12px 32px #0005;padding:16px}
+h2{color:#e8edf4;letter-spacing:.4px}
+h3{color:#dbe4ee}
+input,select,button{background:#111720;border:1px solid #2b3542;color:#f3f6fa}
+button{background:#e5edf6;color:#090d12;font-weight:800;letter-spacing:.4px}
+button.secondary{background:#151b24;color:#e8edf4;border:1px solid #303b49}
+button:disabled{opacity:.45}
+.stat{background:#10151d;border:1px solid #27313d}
+.stat span{color:#8793a2}
+.stat b{color:#f3f6fa}
+.rr-setting{display:flex;align-items:center;justify-content:space-between;background:#111720;border:1px solid #2b3542;border-radius:11px;padding:16px}
+.rr-setting span,.eyebrow{font-size:10px;letter-spacing:1.4px;color:#8e9aaa;font-weight:700}
+.rr-setting strong{font-size:24px;color:#f4f7fb;letter-spacing:1px}
+.signal{background:#0d1219;border:1px solid #283341;border-radius:13px;padding:15px}
+.signal.buy{border-left:3px solid #16c784}.signal.sell{border-left:3px solid #ea3943}
+.signal-top,.chart-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.signal h3{font-size:17px;margin:5px 0 0}
+.score-pill,.side-pill{border-radius:7px;padding:7px 10px;background:#18212c;color:#eaf0f7;font-size:12px;font-weight:800}
+.side-pill.buy{background:#103126;color:#16c784}.side-pill.sell{background:#35171c;color:#ea3943}
+.price-details{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:13px}
+.price-details div{background:#131a23;border:1px solid #202a36;padding:11px;border-radius:9px;color:#9aa6b5;font-size:10px;letter-spacing:.5px}
+.price-details b{display:block;color:#f3f6fa;font-size:clamp(12px,3.2vw,16px);margin-top:7px;overflow-wrap:anywhere;letter-spacing:0}
+.signalOpen{background:#e8eef5;color:#080b10;border:0;border-radius:9px;padding:14px}
+#progress{background:#1a222d}#bar{background:#dce5ef}
+#chart{height:360px;width:100%;overflow:hidden;background:#fff;border:1px solid #d7dde5;border-radius:11px;touch-action:none;overscroll-behavior:contain;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#chart svg{display:block;background:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+.chart-card{padding:14px}
+.chart-heading{margin:18px 0 8px}.chart-heading h2{margin:5px 0 0;font-size:19px}
+.back-button{width:auto;margin-top:0;padding:10px 14px}
+.tf-row{display:flex;gap:7px;margin:14px 0 9px}
+.tfbtn{width:auto;min-width:58px;margin:0;padding:9px 13px}
+.tfbtn.active{background:#e7edf5;color:#080b10}
+.chartLevels{margin-top:12px;gap:8px}
+.level{background:#111720;border:1px solid #26313d;border-radius:9px;color:#9aa6b5;padding:11px;font-size:10px;letter-spacing:.5px}
+.level b{font-size:clamp(11px,3vw,15px);color:#f3f6fa;overflow-wrap:anywhere}
+.entry-level{border-top:2px solid #f5c451}.tp-level{border-top:2px solid #16c784}.sl-level{border-top:2px solid #ea3943}
+.entry-level b{color:#f5c451}.tp-level b{color:#16c784}.sl-level b{color:#ea3943}
+.chart-footnote{text-align:center;margin-top:12px}
+.chart-loading,.chart-error{height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#344054;background:#fff;gap:10px;padding:20px}
+.chart-error{color:#ea3943}
+.chart-error span,.chart-error small{color:#667085;overflow-wrap:anywhere}
+footer{color:#606c7a}
+@media(max-width:420px){.price-details{gap:5px}.price-details div{padding:8px 6px}.chartLevels{gap:5px}.level{padding:8px 6px}}
+
+
+
+
+/* Live coin scan status */
+.scan-now{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;margin:9px 0 12px;border:1px solid #303b49;border-radius:10px;background:#101720;min-height:42px}
+.scan-now-label{font-size:9px;font-weight:800;letter-spacing:1px;color:#9aa6b5;white-space:nowrap}
+#scanNowCoins{font-size:12px;color:#f5c451;text-align:right;overflow-wrap:anywhere}
+.scan-now.scanning{border-color:#8a7135;background:#17150f}
+.scan-now.scanning #scanNowCoins:before{content:"●";color:#f5c451;margin-right:7px;animation:scanPulse 1s infinite}
+@keyframes scanPulse{50%{opacity:.25}}
+/* Calculator opens as a fixed full-screen app view without outer scrolling */
+body.calculator-mode{overflow:hidden;height:100dvh}
+body.calculator-mode>header{display:none}
+body.calculator-mode>main{position:fixed;inset:0 0 calc(70px + env(safe-area-inset-bottom));padding:0;max-width:none;overflow:hidden}
+body.calculator-mode #scannerPage,body.calculator-mode #backtestPage{display:none!important}
+body.calculator-mode #calculatorPage{display:block!important;position:absolute;inset:0;max-width:none;overflow:hidden}
+body.calculator-mode .calculator-card{display:flex;flex-direction:column;height:100%;min-height:0;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:#07111f;overflow:hidden}
+body.calculator-mode .calculator-card .tab-page-heading{display:none}
+body.calculator-mode #moneyManagementFrame{display:block;width:100%;height:100%!important;min-height:0!important;flex:1;border:0!important;border-radius:0!important;overflow:hidden}
+body.calculator-mode #bottomNav{position:fixed}
+
+/* Mobile-app layout and bottom navigation */
+main{padding-bottom:100px}
+.settings-card{padding:9px 12px;margin:8px 0 12px}
+.trading-setting-compact{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.trading-setting-compact span{font-size:10px;letter-spacing:1px;color:#8994a3;font-weight:800}
+.trading-setting-compact b{font-size:12px;color:#f2c75c;background:#151b24;border:1px solid #303b49;border-radius:8px;padding:7px 9px;white-space:nowrap}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:9997;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:9px max(12px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:#080b10f5;border-top:1px solid #26313d;backdrop-filter:blur(14px)}
+.nav-tab{margin:0;min-height:54px;padding:5px 4px;background:transparent;border:1px solid transparent;border-radius:11px;color:#8994a3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.nav-tab span{font-size:20px;line-height:1.1}.nav-tab small{font-size:9px;letter-spacing:.8px;font-weight:800}
+.nav-tab.active{background:#17202b;border-color:#3b4858;color:#f5c451}
+.app-tab-page{max-width:1080px;margin:auto}.calculator-card{padding:10px}.tab-page-heading{display:flex;align-items:center;justify-content:space-between}.calculator-card iframe{overflow:auto}
+#chartPage{padding-bottom:24px}
+@media(max-width:600px){main{padding:9px 9px 100px}.card{padding:12px}.trading-setting-compact span{font-size:9px}.trading-setting-compact b{font-size:11px;padding:7px 8px}.bottom-nav{gap:4px;padding-left:8px;padding-right:8px}}
+
+
+/* Scanner is fixed until signals arrive; then the scanner panel itself scrolls. */
+body.scanner-mode{height:100dvh;overflow:hidden}
+body.scanner-mode>main{height:calc(100dvh - 145px);max-height:calc(100dvh - 145px);overflow:hidden;padding:8px 10px 0}
+body.scanner-mode #scannerPage{height:100%;max-height:100%;overflow:hidden;overscroll-behavior:contain}
+body.scanner-mode.scanner-has-signals #scannerPage{overflow-y:auto;-webkit-overflow-scrolling:touch}
+body.scanner-mode #scannerPage>section{margin-top:6px;margin-bottom:8px}
+body.scanner-mode #scannerPage footer{padding:10px}
+body.scanner-mode #signals{padding-bottom:14px}
+@media(max-height:650px){body.scanner-mode>main{height:calc(100dvh - 130px);max-height:calc(100dvh - 130px)}}
+
+/* Full-screen signal chart workspace */
+body.chart-mode{height:100dvh;overflow:hidden}
+body.chart-mode>header{display:none}
+body.chart-mode>main{position:fixed;inset:0;height:100dvh;max-height:100dvh;max-width:none;overflow:hidden;padding:0}
+body.chart-mode #scannerPage,body.chart-mode #calculatorPage,body.chart-mode #backtestPage{display:none!important}
+body.chart-mode #chartPage{display:block!important;position:absolute;inset:0;max-width:none;height:100%;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow:hidden}
+body.chart-mode #chartPage .chart-card{height:100%;min-height:0;margin:0;border:0;border-radius:0;box-shadow:none;padding:9px 10px 8px;display:flex;flex-direction:column;gap:5px;overflow:hidden}
+.chart-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px}
+.chart-back-icon{width:38px;height:34px;padding:0;margin:0;border-radius:9px;font-size:23px;line-height:1;background:#151b24;color:#f3f6fa;border:1px solid #303b49}
+.chart-top-label{font-size:10px;font-weight:900;letter-spacing:1.2px;color:#9aa6b5}
+body.chart-mode .chart-heading{margin:2px 0 0;min-height:36px}
+body.chart-mode .chart-heading h2{font-size:17px;margin:2px 0}
+body.chart-mode #chartStatus{margin:0;font-size:10px;line-height:1.3}
+body.chart-mode .tf-row{margin:0;min-height:24px}
+body.chart-mode .tfbtn{min-width:42px;padding:4px 9px;margin:0;font-size:11px}
+.chart-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.chart-tools button{width:auto;min-width:39px;padding:8px 10px;margin:0;font-size:10px;border-radius:8px}
+.chart-tools .position-tools-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;flex:1 1 100%;width:100%;min-width:0}
+.chart-tools .position-tools-row .position-tool{width:100%;min-width:0;flex:initial;margin:0;padding:9px 6px;white-space:nowrap}
+.chart-tools .position-tool.active-long{background:#103126;color:#16c784;border:1px solid #16c784}
+.chart-tools .position-tool.active-short{background:#35171c;color:#ff6878;border:1px solid #ea3943}
+body.chart-mode #chart{flex:1;min-height:235px;height:auto;width:100%;border-radius:9px;touch-action:none;overflow:hidden;cursor:grab;overscroll-behavior:contain}
+body.chart-mode #chart.chart-dragging{cursor:grabbing}
+body.chart-mode #chart svg{touch-action:none;pointer-events:none}
+body.chart-mode #chart svg{width:100%;height:100%;display:block}
+body.chart-mode .chartLevels{margin-top:0;gap:6px;flex-shrink:0}
+body.chart-mode .chartLevels .level{padding:8px 7px;font-size:9px}
+body.chart-mode .chartLevels .level b{font-size:clamp(10px,2.8vw,14px);margin-top:4px}
+body.chart-mode .chart-footnote{margin:0;font-size:9px;line-height:1.25;flex-shrink:0}
+@media(max-height:700px){
+ body.chart-mode #chartPage .chart-card{gap:3px;padding-top:5px}
+ body.chart-mode #chart{min-height:190px}
+ body.chart-mode .chart-tools button{padding:6px 8px}
+ body.chart-mode .chartLevels .level{padding:6px}
+}
+
+
+.chart-mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:1px 0}
+.chart-mode-btn{margin:0;width:100%;padding:9px 8px;border:1px solid #303b49;border-radius:8px;background:#121923;color:#aeb9c7;font-size:10px;font-weight:900;letter-spacing:.7px}
+.chart-mode-btn.active{background:#123b59;border-color:#168bd2;color:#fff}
+.chart-timeframe-label{font-size:11px;font-weight:900;letter-spacing:1px;color:#9aa6b5;margin:0;padding:1px 2px}
+body.chart-mode #chartPage .chart-card{gap:4px}
+
+
+/* Compact controls and consistent black surfaces for the three app tabs */
+#scannerPage,#calculatorPage,#backtestPage{background:#050608}
+#scannerPage .card,#calculatorPage .card,#backtestPage .card{background:#080a0e;border-color:#252a32}
+#calculatorPage{background:#050608!important}
+#backtestPage{background:#050608}
+.compact-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}
+.compact-controls.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.compact-controls .field{min-width:0}
+.compact-controls label{font-size:10px;letter-spacing:.35px;margin:3px 0 4px;color:#a5afbb}
+.compact-controls select,.compact-controls .picker-trigger{height:37px;min-height:37px;padding:7px 8px;font-size:11px;border-radius:7px}
+.compact-controls .backtest-picker{margin-top:0}
+.compact-controls .picker-trigger{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:360px){.compact-controls.three{gap:5px}.compact-controls.three label{font-size:9px}.compact-controls.three select,.compact-controls.three .picker-trigger{font-size:10px;padding:6px 5px}}
+.coin-suggestions{display:none;position:relative;z-index:30;margin-top:4px;max-height:190px;overflow:auto;background:#080b10;border:1px solid #3a4655;border-radius:8px;box-shadow:0 10px 24px #0009}
+.coin-suggestions.open{display:block}
+.coin-suggestion{display:block;width:100%;margin:0;padding:9px 11px;text-align:left;background:#111720;color:#edf2f7;border:0;border-bottom:1px solid #252d38;border-radius:0;font-size:12px}
+.coin-suggestion:last-child{border-bottom:0}
+.coin-suggestion:active,.coin-suggestion.selected{background:#252f3c;color:#f5c451}
+.coin-suggestion-empty{padding:10px;color:#8994a3;font-size:12px;text-align:center}
+.coin-search-field{position:relative;margin:7px 0 8px}
+.coin-search-field label{font-size:10px;margin:2px 0 4px}
+.coin-search-field input{padding:9px 10px;font-size:12px;height:37px}
+.coin-search-field input::placeholder{color:#788493}
+/* Compact inline dropdowns for backtest selections */
+.backtest-picker{position:relative;min-width:0;width:100%;margin-top:5px}
+.backtest-picker select{display:none!important}
+.picker-trigger{width:100%;margin:0;padding:11px 12px;text-align:left;background:#10151d;color:#f3f6fa;border:1px solid #303b49;border-radius:9px;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.picker-trigger:after{content:"▾";color:#f5c451;font-size:15px}
+.picker-menu{display:none;position:absolute;z-index:50;left:0;right:0;top:calc(100% + 5px);padding:8px;background:#080b10;border:1px solid #3a4655;border-radius:10px;box-shadow:0 12px 30px #000b;max-height:235px;overflow:auto}
+.picker-menu.open{display:block}
+.picker-search{width:100%;padding:10px;background:#111720;border:1px solid #303b49;border-radius:7px;color:#fff;font-size:13px;outline:none;margin-bottom:6px}
+.picker-option{display:block;width:100%;margin:3px 0;padding:9px 10px;text-align:left;background:#111720;color:#eaf0f7;border:1px solid transparent;border-radius:7px;font-size:12px}
+.picker-option:active,.picker-option.selected{background:#253344;border-color:#d5aa4c;color:#f5c451}
+.picker-empty{padding:10px;color:#8994a3;font-size:12px;text-align:center}
+.coin-search-field{margin:12px 0 5px}
+.coin-search-field input{width:100%;margin:0;background:#111720;border:1px solid #303b49;border-radius:9px;padding:12px;color:#f3f6fa}
+.coin-search-field input:focus{outline:none;border-color:#d5aa4c;box-shadow:0 0 0 2px #d5aa4c22}
+
+
+
+/* BIG WHALE premium visual identity */
+:root{color-scheme:dark;--bw-bg:#05070a;--bw-panel:#0c1118;--bw-panel2:#111923;--bw-line:#263241;--bw-muted:#8b98a8;--bw-text:#edf3fa;--bw-gold:#e4b84f;--bw-cyan:#56c8ed;--bw-green:#19c887}
+body{background:radial-gradient(ellipse at 50% -18%,#1b2837 0%,#080b10 48%,#05070a 100%);color:var(--bw-text)}
+.app-header{position:relative;overflow:hidden;padding:16px 16px 10px;text-align:left;background:linear-gradient(115deg,#0d141e 0%,#080b10 58%,#15120b 100%);border-bottom:1px solid #303744}
+.brand-row{position:relative;z-index:2;display:flex;align-items:center;gap:11px;max-width:1080px;margin:auto}
+.brand-mark{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#f1d17b,#a97a24);color:#10141a;box-shadow:0 5px 18px #d7a94330}
+.brand-mark svg{width:35px;height:35px}
+.brand-copy{min-width:0;flex:1}
+.brand-copy h1{font-size:17px;line-height:1.1;letter-spacing:1.25px;color:#f4f6f9;margin:0}
+.brand-copy h1 span{color:var(--bw-gold)}
+.brand-copy p{font-size:9px;letter-spacing:1.7px;font-weight:800;color:#8f9cac;margin:5px 0 0}
+.market-status{font-size:8px;letter-spacing:.8px;font-weight:800;color:#b7c2ce;border:1px solid #354252;border-radius:20px;padding:7px 9px;white-space:nowrap}
+.market-status i,.live-chip i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#1bc889;box-shadow:0 0 9px #1bc889;margin-right:5px}
+.header-art{height:32px;max-width:1080px;margin:4px auto 0;opacity:.8}
+.header-art svg{width:100%;height:100%;display:block}
+main{max-width:1080px}
+.card{background:linear-gradient(145deg,#0e141d,#090d13 78%);border:1px solid #273241;box-shadow:0 16px 42px #0006}
+.section-title{display:flex;align-items:center;gap:11px;margin:0 0 14px;min-width:0}
+.section-title h2{font-size:17px;margin:2px 0 0;letter-spacing:.2px;color:#f1f5fa}
+.section-title .eyebrow{margin:0;font-size:8px;letter-spacing:1.35px;color:#8d9aaa}
+.section-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#1c2a39,#101720);border:1px solid #3a4655;color:var(--bw-gold)}
+.section-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7}
+.live-chip{margin-left:auto;border:1px solid #285744;border-radius:20px;padding:6px 8px;color:#82dfb7;font-size:8px;letter-spacing:.8px;font-weight:900;white-space:nowrap}
+.inline-label-icon{width:13px;height:13px;vertical-align:-2px;margin-right:4px;color:var(--bw-gold);fill:none;stroke:currentColor;stroke-width:1.8}
+label{color:#a8b4c2;font-weight:700}
+input,select,.picker-trigger{background:#0a1018;border-color:#303c4a}
+input:focus,select:focus,.picker-trigger:focus{outline:none;border-color:#d5aa4c;box-shadow:0 0 0 2px #d5aa4c20}
+.compact-controls .picker-trigger{background:linear-gradient(180deg,#151e29,#0d131b);border-color:#354354}
+.picker-menu{background:#090e15;border-color:#4a5665}
+.picker-option{background:#111a25}
+.action-btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;border-radius:10px}
+.action-btn svg{width:15px;height:15px;fill:currentColor}
+.primary-action{background:linear-gradient(110deg,#f0d17a,#c59638);color:#101318;border:1px solid #f1d17b;box-shadow:0 7px 18px #d5aa4c20}
+.secondary.action-btn{background:#151d27;color:#dbe4ed;border:1px solid #354252}
+.settings-card{background:linear-gradient(100deg,#121923,#0b1017);border-color:#303b48}
+.trading-setting-compact b{background:#161e28;border-color:#364352;color:#e8c46d}
+.stat{background:#101822;border-color:#2b3948}
+.stat b{color:#f4f6f8}
+.signal{background:linear-gradient(120deg,#111a24,#0b1118);border-color:#2b3948}
+.scan-now{background:#101923;border-color:#344252}
+#progress{background:#1a2532}#bar{background:linear-gradient(90deg,#d5a63e,#f5d98b)}
+.bottom-nav{background:#080c12f2;border-top:1px solid #303b49;box-shadow:0 -8px 28px #0007}
+.nav-tab{min-height:58px;border-radius:12px}
+.nav-tab span{display:grid;place-items:center;width:25px;height:23px}
+.nav-tab span svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-tab small{font-size:9px;letter-spacing:1px}
+.nav-tab.active{background:linear-gradient(145deg,#222c38,#131a23);border-color:#8b713e;color:#f0ca70}
+footer{letter-spacing:.6px}
+@media(max-width:380px){.brand-mark{width:40px;height:40px;flex-basis:40px}.brand-copy h1{font-size:14px}.market-status{font-size:7px;padding:6px}.section-title h2{font-size:15px}}
+
+
+/* BIG WHALE branded black popup / browser-dialog replacement */
+.bw-modal-backdrop{position:fixed;inset:0;z-index:1000000;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(0,0,0,.82);backdrop-filter:blur(7px)}
+.bw-modal-backdrop.open{display:flex;animation:bwFade .16s ease-out}
+.bw-modal{width:min(100%,370px);background:linear-gradient(145deg,#10151d,#05070a 78%);border:1px solid #8e7138;border-radius:18px;padding:22px 19px 17px;box-shadow:0 22px 75px #000e,0 0 28px #d5aa4c14;text-align:center;color:#edf3fa}
+.bw-modal-logo{width:54px;height:54px;margin:0 auto 12px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#f1d17b,#a97a24);color:#101318;box-shadow:0 5px 20px #d7a94335}
+.bw-modal-logo svg{width:39px;height:39px}
+.bw-modal-kicker{font-size:9px;letter-spacing:2px;font-weight:900;color:#e4b84f;margin-bottom:7px}
+.bw-modal h3{font-size:18px;color:#f4f6f9;margin:0 0 9px}
+.bw-modal-message{font-size:13px;line-height:1.6;color:#aeb9c7;overflow-wrap:anywhere;margin:0 0 18px}
+.bw-modal-actions{display:flex;gap:9px}
+.bw-modal-actions button{margin:0;min-height:42px;border-radius:10px;font-size:12px}
+.bw-modal-actions .bw-ok{background:linear-gradient(110deg,#f0d17a,#c59638);color:#101318;border:1px solid #f1d17b}
+.bw-modal-actions .bw-cancel{background:#151d27;color:#dbe4ed;border:1px solid #354252}
+@keyframes bwFade{from{opacity:0}to{opacity:1}}
+
+
+/* ELITE visual refresh: midnight navy, arctic cyan and restrained champagne gold */
+:root{
+ --bw-bg:#050b13;
+ --bw-panel:#0b1420;
+ --bw-panel-2:#101d2b;
+ --bw-line:#22384b;
+ --bw-cyan:#45d7f4;
+ --bw-cyan-soft:#9beeff;
+ --bw-gold:#e9bd62;
+ --bw-text:#edf6fb;
+ --bw-muted:#91a7b8;
+}
+html{background:#050b13}
+body{
+ background:
+   radial-gradient(ellipse at 12% -8%,rgba(22,126,159,.22),transparent 38%),
+   radial-gradient(ellipse at 92% 14%,rgba(197,151,66,.10),transparent 28%),
+   linear-gradient(180deg,#07111c 0%,#050910 58%,#070d15 100%);
+ color:var(--bw-text);
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.17;
+ background-image:linear-gradient(rgba(120,190,220,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(120,190,220,.07) 1px,transparent 1px);
+ background-size:38px 38px;
+ mask-image:linear-gradient(to bottom,black,transparent 78%);
+}
+header.app-header{
+ position:relative;overflow:hidden;
+ padding:18px 14px 7px;
+ background:linear-gradient(115deg,rgba(8,20,32,.98),rgba(8,13,22,.97) 58%,rgba(22,25,29,.98));
+ border-bottom:1px solid rgba(69,215,244,.23);
+ box-shadow:0 14px 42px rgba(0,0,0,.38);
+}
+header.app-header:before{
+ content:"";position:absolute;width:260px;height:170px;right:-85px;top:-95px;border-radius:50%;
+ background:radial-gradient(circle,rgba(69,215,244,.18),transparent 70%);pointer-events:none;
+}
+.brand-row{gap:13px}
+.brand-mark{
+ width:52px;height:52px;flex-basis:52px;border-radius:17px;position:relative;
+ background:linear-gradient(145deg,#e7c777 0%,#b78331 52%,#75511e 100%);
+ color:#07111b;border:1px solid rgba(255,235,174,.75);
+ box-shadow:0 0 0 4px rgba(69,215,244,.07),0 8px 25px rgba(0,0,0,.4),0 0 25px rgba(69,215,244,.12);
+}
+.brand-mark:after{content:"";position:absolute;inset:4px;border:1px solid rgba(255,255,255,.25);border-radius:13px}
+.brand-mark svg{width:39px;height:39px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
+.brand-copy h1{font-size:clamp(14px,3.8vw,19px);letter-spacing:1.55px;color:#f4f8fb}
+.brand-copy h1 span{color:var(--bw-cyan)}
+.brand-copy p{font-size:9px;letter-spacing:2px;color:#8fa9bb}
+.market-status{background:rgba(69,215,244,.06);border-color:rgba(69,215,244,.24);color:#b8d4df}
+.market-status i,.live-chip i{background:#35d69a;box-shadow:0 0 11px #35d69a}
+.header-art{height:43px;margin-top:8px;opacity:.92}
+.header-art svg{filter:drop-shadow(0 0 5px rgba(69,215,244,.14))}
+.header-art svg path[stroke="#f2c75c"]{stroke:var(--bw-cyan)}
+.header-art svg path[fill="#d7a943"]{fill:var(--bw-cyan)}
+main{max-width:1120px}
+.card{
+ background:linear-gradient(145deg,rgba(15,29,44,.96),rgba(8,15,24,.98));
+ border:1px solid rgba(94,139,166,.22);
+ border-radius:17px;
+ box-shadow:0 15px 36px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.025);
+}
+.settings-card{background:linear-gradient(105deg,rgba(16,38,52,.96),rgba(12,19,29,.98));border-color:rgba(69,215,244,.2)}
+.trading-setting-compact span{color:#8fa8b8}
+.trading-setting-compact b{background:rgba(233,189,98,.09);border-color:rgba(233,189,98,.27);color:#f1d18e}
+.section-title .eyebrow{color:#72b8cb}
+.section-title h2{color:#eff8fc}
+.section-icon{
+ background:linear-gradient(145deg,rgba(31,83,101,.55),rgba(13,28,42,.9));
+ border:1px solid rgba(69,215,244,.26);
+ color:var(--bw-cyan);
+ box-shadow:0 5px 16px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.05);
+}
+.live-chip{background:rgba(53,214,154,.07);border-color:rgba(53,214,154,.25);color:#8ce6bd}
+label{color:#a8c0cf}
+input,select,.picker-trigger{
+ background:#07111b!important;border:1px solid #294052!important;color:#eff8fc!important;border-radius:10px!important;
+}
+input:focus,select:focus,.picker-trigger:focus{border-color:var(--bw-cyan)!important;box-shadow:0 0 0 3px rgba(69,215,244,.12)!important}
+button{transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+button:active{transform:translateY(1px) scale(.99)}
+.primary-action,.signalOpen{
+ background:linear-gradient(110deg,#5be0f4,#1a9fc2)!important;color:#041019!important;
+ border:1px solid rgba(155,238,255,.75)!important;
+ box-shadow:0 7px 20px rgba(26,159,194,.18)!important;
+}
+.secondary.action-btn,button.secondary{background:linear-gradient(145deg,#172737,#101a27)!important;border:1px solid #385064!important;color:#d9e9f0!important}
+.stat,.level,.signal,.scan-now{
+ background:linear-gradient(145deg,#101e2c,#0a131e);
+ border-color:#263e50;
+}
+.stat span,.level{color:#91a9b9}
+.stat b,.level b{color:#f1f8fb}
+.signal.buy{border-left-color:#28d6a0}
+.signal.sell{border-left-color:#ff6679}
+.side-pill.buy{background:rgba(40,214,160,.13);color:#53e2b1}
+.side-pill.sell{background:rgba(255,102,121,.13);color:#ff8795}
+.score-pill{background:#172a3a;color:#bfeeff}
+.scan-now{border-color:rgba(69,215,244,.2)}
+#scanNowCoins{color:var(--bw-gold)}
+#progress{background:#1a2b3a}
+#bar{background:linear-gradient(90deg,#169fbe,#62e4f6,#e9bd62)}
+.rr-setting{background:linear-gradient(110deg,#12283a,#0c1723);border-color:#2d4b60}
+.rr-setting strong{color:var(--bw-cyan-soft)}
+.bottom-nav{
+ background:rgba(5,12,20,.94);border-top:1px solid rgba(69,215,244,.2);
+ box-shadow:0 -12px 35px rgba(0,0,0,.45);backdrop-filter:blur(18px);
+}
+.nav-tab{color:#8299a9}
+.nav-tab.active{
+ background:linear-gradient(145deg,rgba(28,75,91,.48),rgba(14,28,42,.95));
+ border-color:rgba(69,215,244,.42);color:var(--bw-cyan-soft);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 4px 15px rgba(0,0,0,.2);
+}
+footer{color:#70899b}
+.bw-modal{background:linear-gradient(145deg,#102031,#050a11 78%);border-color:#c69b4b}
+.bw-modal-logo{background:linear-gradient(145deg,#e7c777,#a8792c);box-shadow:0 0 0 4px rgba(69,215,244,.08),0 8px 24px rgba(0,0,0,.4)}
+.bw-modal-kicker{color:var(--bw-cyan)}
+.bw-modal-actions .bw-ok{background:linear-gradient(110deg,#5be0f4,#1a9fc2);border-color:#8beeff;color:#041019}
+@media(max-width:600px){
+ header.app-header{padding:15px 12px 6px}
+ .brand-mark{width:47px;height:47px;flex-basis:47px}
+ .brand-mark svg{width:35px;height:35px}
+ .header-art{height:35px}
+ .card{border-radius:15px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .brand-mark{animation:brandGlow 5s ease-in-out infinite}
+ @keyframes brandGlow{50%{box-shadow:0 0 0 5px rgba(69,215,244,.09),0 8px 27px rgba(0,0,0,.42),0 0 30px rgba(69,215,244,.18)}}
+}
+
+
+/* ULTRA PRO signal levels: high-contrast, color-coded and readable */
+.price-details{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+.price-details div{
+ position:relative;overflow:hidden;min-height:76px;padding:11px 9px 10px!important;
+ border-radius:12px!important;background:#091522!important;
+ color:#c2d4df!important;font-size:10px!important;font-weight:900;letter-spacing:.75px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 7px 16px rgba(0,0,0,.18);
+}
+.price-details div:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#e9bd62}
+.price-details div:nth-child(2):before{background:#20d99a}
+.price-details div:nth-child(3):before{background:#ff6478}
+.price-details div:nth-child(1){border:1px solid rgba(233,189,98,.38)!important;background:linear-gradient(145deg,rgba(91,66,25,.25),#091522 72%)!important}
+.price-details div:nth-child(2){border:1px solid rgba(32,217,154,.36)!important;background:linear-gradient(145deg,rgba(16,91,66,.26),#091522 72%)!important}
+.price-details div:nth-child(3){border:1px solid rgba(255,100,120,.38)!important;background:linear-gradient(145deg,rgba(105,31,47,.25),#091522 72%)!important}
+.price-details b{font-size:clamp(12px,3.4vw,16px)!important;font-weight:900!important;margin-top:9px!important;line-height:1.25;color:#fff!important}
+.price-details div:nth-child(1) b{color:#f5d27f!important}
+.price-details div:nth-child(2) b{color:#5df0b9!important}
+.price-details div:nth-child(3) b{color:#ff8797!important}
+.chartLevels{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;margin-top:14px!important}
+.chartLevels .level{
+ min-height:78px;padding:12px 10px!important;border-radius:12px!important;
+ font-size:10px!important;font-weight:950;letter-spacing:1px;color:#dceaf2!important;
+ background:#0a1723!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 8px 18px rgba(0,0,0,.2);
+}
+.chartLevels .level b{font-size:clamp(12px,3.5vw,17px)!important;font-weight:950!important;margin-top:10px!important;line-height:1.25}
+.chartLevels .entry-level{border:1px solid rgba(233,189,98,.55)!important;border-top:3px solid #e9bd62!important;background:linear-gradient(145deg,rgba(104,76,29,.3),#091522 78%)!important}
+.chartLevels .tp-level{border:1px solid rgba(32,217,154,.5)!important;border-top:3px solid #20d99a!important;background:linear-gradient(145deg,rgba(18,104,73,.28),#091522 78%)!important}
+.chartLevels .sl-level{border:1px solid rgba(255,100,120,.52)!important;border-top:3px solid #ff6478!important;background:linear-gradient(145deg,rgba(111,35,49,.28),#091522 78%)!important}
+.chartLevels .entry-level b{color:#f5d27f!important}
+.chartLevels .tp-level b{color:#5df0b9!important}
+.chartLevels .sl-level b{color:#ff8797!important}
+.signal{border-color:rgba(89,142,171,.28)!important}
+.signal-top{align-items:center}
+.score-pill{border:1px solid rgba(69,215,244,.35);background:rgba(69,215,244,.1);color:#a9f1ff}
+@media(max-width:420px){
+ .price-details{gap:5px!important}
+ .price-details div{padding:10px 6px!important;min-height:73px;font-size:9px!important}
+ .price-details b{font-size:11px!important;overflow-wrap:anywhere}
+ .chartLevels{gap:5px!important}
+ .chartLevels .level{padding:10px 6px!important;min-height:74px;font-size:9px!important}
+ .chartLevels .level b{font-size:11px!important;overflow-wrap:anywhere}
+}
+
+
+.brand-mark{
+ width:54px;height:54px;flex:0 0 54px;border-radius:17px;
+ background:linear-gradient(145deg,#f2d58d 0%,#d5a84e 48%,#8d6025 100%);
+ color:#07131d;border:1px solid rgba(255,239,190,.82);
+ box-shadow:0 0 0 4px rgba(69,215,244,.08),0 9px 25px rgba(0,0,0,.42),0 0 24px rgba(69,215,244,.13);
+}
+.brand-mark:after{content:"";position:absolute;inset:4px;border:1px solid rgba(255,255,255,.28);border-radius:13px;pointer-events:none}
+.brand-mark svg{width:42px;height:42px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+@media(max-width:600px){.brand-mark{width:49px;height:49px;flex-basis:49px}.brand-mark svg{width:38px;height:38px}}
+
+
+/* Four-tab live market chart and consistent black app surfaces */
+.bottom-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important}
+#scannerPage,#calculatorPage,#backtestPage,#chartPage,.app-tab-page{background:#050608!important}
+#scannerPage .card,#calculatorPage .card,#backtestPage .card,#chartPage .card{background:#080a0e!important}
+.market-coin-search{padding:2px 0 8px;flex-shrink:0}
+.market-coin-search label{display:block;font-size:10px;letter-spacing:.8px;margin:3px 0 6px}
+.market-coin-search input{width:100%;height:42px;padding:10px 12px}
+body.market-chart-mode>main{inset:0 0 calc(70px + env(safe-area-inset-bottom));height:auto;max-height:none;padding:0;overflow:hidden}
+body.market-chart-mode #chartPage{height:100%;max-height:100%;padding:env(safe-area-inset-top) 0 0}
+body.market-chart-mode #chartPage .chart-mode-switch,
+body.market-chart-mode #chartPage .chart-tools,
+body.market-chart-mode #chartPage .chartLevels,
+body.market-chart-mode #chartPage .chart-footnote,
+body.market-chart-mode #chartPage .chart-topbar{display:none!important}
+body.market-chart-mode #chartPage .chart-heading{margin:2px 0}
+body.market-chart-mode #chartPage .chart-timeframe-label{display:none}
+html,body{background:#050608!important}
+
+/* Clean live market chart controls */
+.market-timeframes{display:flex;align-items:center;gap:7px;flex-shrink:0;padding:3px 0 7px}
+.market-tf,.market-chart-tools button{width:auto;min-width:48px;margin:0;padding:8px 12px;border:1px solid #303a48;border-radius:7px;background:#111720;color:#c8d1dc;font-size:11px;font-weight:900}
+.market-tf.active{background:#f0b90b;color:#101010;border-color:#f0b90b}
+.market-chart-tools{display:flex;gap:5px;margin-left:auto}
+.market-chart-tools button{min-width:34px;padding:7px 9px}
+body.market-chart-mode #chartPage .chart-timeframe-label,body.market-chart-mode #chartPage .chart-topbar,body.market-chart-mode #chartPage .chart-mode-switch,body.market-chart-mode #chartPage .chart-tools,body.market-chart-mode #chartPage .chartLevels,body.market-chart-mode #chartPage .chart-footnote{display:none!important}
+body.market-chart-mode #chartPage .chart-heading{display:none!important}
+body.market-chart-mode #chartPage #chartStatus{font-size:10px;color:#9ba7b5;margin:0 0 3px}
+body.market-chart-mode #chart{flex:1;min-height:260px;height:auto;touch-action:none;background:#ffffff;border:1px solid #d7dde5;border-radius:8px;overflow:hidden}
+body.market-chart-mode #chart svg{display:block;width:100%;height:100%}
+
+/* Signal View Chart: show only the coin that generated the selected signal.
+   The separate live-market CHART tab keeps its coin search and TF controls. */
+body.chart-mode:not(.market-chart-mode) #marketCoinSearchPanel,
+body.chart-mode:not(.market-chart-mode) #chartPage .market-timeframes{
+  display:none!important;
+}
+body.chart-mode:not(.market-chart-mode) #chartPage .chart-timeframe-label{
+  display:block!important;
+}
+
+</style>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+ <symbol id="bw-whale" viewBox="0 0 64 64">
+  <path d="M8 35.5c3.8-11.2 14.1-18.8 27-18.8 9.1 0 16.5 4.1 21.1 11.5l3.8 2.1-5.2 4.1c-3.4 9.2-12.5 15.1-24.3 15.1-10.4 0-18.7-4.5-22.4-11.8Z" fill="currentColor"/>
+  <path d="M24.5 19.1c-2.4-4.7-.8-8.7 3.8-11.4-.5 4.5 1.3 7.7 5.1 9.7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M17 39.5c8.5 5.2 20.8 5.9 31.4 1.2" fill="none" stroke="#071018" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+  <circle cx="46.2" cy="29.5" r="2.1" fill="#071018"/>
+  <path d="M26 48.7 22.5 55m13.8-6.1 2.8 6.2" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M7 57c8-3.5 15.4-3.5 23 0 7.6 3.5 15 3.5 23 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".72"/>
+</symbol>
+ <symbol id="bw-scan" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5M10.8 6v9.5M6 10.8h9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+ <symbol id="bw-calc" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="7" y="5.5" width="10" height="3.5" rx="1" fill="currentColor" opacity=".25"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+ <symbol id="bw-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 2 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 6h4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+ <symbol id="bw-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m12 12 7-7m-3 0h3v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+ <symbol id="bw-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 8.5c-.7-.8-1.7-1.2-3-1.2-1.7 0-2.8.8-2.8 2s1 1.8 2.8 2.2 2.8 1 2.8 2.2-1.1 2-2.9 2c-1.3 0-2.4-.4-3.2-1.3M12.4 5.8v12.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+ <symbol id="bw-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+ <symbol id="bw-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z" fill="currentColor"/></symbol>
+ <symbol id="bw-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></symbol>
+</svg>
+
+<header class="app-header">
+ <div class="brand-row">
+  <div class="brand-mark" aria-label="Big Whale trading emblem">
+   <svg viewBox="0 0 64 64" role="img" aria-hidden="true">
+    <path d="M32 3 56 16.5v31L32 61 8 47.5v-31L32 3Z" fill="none" stroke="currentColor" stroke-width="2.4"/>
+    <path d="M17 42V22h8.5c5.8 0 8.4 6.5 3.5 10 5.9 2.9 3.8 10-3.2 10H17Z" fill="currentColor" opacity=".96"/>
+    <path d="M35 42V22h7.5c7.4 0 8.6 8.7 2.7 10.2 6.4 1.9 4.8 9.8-2.5 9.8H35Z" fill="currentColor" opacity=".96"/>
+    <path d="m14 49 10-8 8 3 17-18" fill="none" stroke="#07131d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M42 26h7v7" fill="none" stroke="#07131d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+   </svg>
+  </div>
+  <div class="brand-copy"><h1>BIG WHALE <span>FUTURES</span></h1><p>SMART TRADING WORKSPACE</p></div>
+  <div class="market-status"><i></i> MARKET TOOLS</div>
+ </div>
+ <div class="header-art" aria-hidden="true">
+  <svg viewBox="0 0 340 72" preserveAspectRatio="xMidYMid meet">
+   <g fill="none" stroke="#d7a943" stroke-width="1.5" opacity=".72">
+    <path d="M8 57h324M28 44V22m-5 7h10m24 15V10m-5 12h10m24 22V29m-5 6h10m24 7V15m-5 9h10m24 23V5m-5 15h10m24 29V25m-5 7h10m24 19V13m-5 13h10m24 23V33m-5 6h10m24 18V19m-5 9h10m24 29V7m-5 16h10"/>
+   </g>
+   <path d="M8 53 47 42 81 47 115 24 149 33 183 13 217 26 251 9 285 19 332 5" fill="none" stroke="#f2c75c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M8 53 47 42 81 47 115 24 149 33 183 13 217 26 251 9 285 19 332 5V72H8Z" fill="#d7a943" opacity=".07"/>
+  </svg>
+ </div>
+</header>
+
+<main>
+<div id="scannerPage">
+<section class="card settings-card">
+<div class="trading-setting-compact"><span>TRADING SETTINGS</span><b>R:R&nbsp; 1:2</b><b>LEVERAGE&nbsp; 50x</b></div>
+</section>
+
+<section class="card">
+<div class="section-title"><span class="section-icon"><svg><use href="#bw-scan"/></svg></span><div><p class="eyebrow">REAL-TIME MARKET ANALYSIS</p><h2>Live Market Scanner</h2></div><span class="live-chip"><i></i> READY</span></div>
+<div class="compact-controls">
+<div class="field"><label>Auto Scan</label>
+<select id="autoScan"><option value="0">OFF</option><option value="3">Every 3 minutes</option><option value="5">Every 5 minutes</option><option value="10">Every 10 minutes</option></select>
+</div>
+<div class="field"><label>Minimum Confirmation</label><select id="minScoreSelect" onchange="setMinScore(this.value)"><option value="80">80%</option><option value="85">85%</option><option value="90" selected>90%</option></select></div>
+</div>
+<button id="scanBtn" class="action-btn primary-action" onclick="startScan()"><svg><use href="#bw-play"/></svg> START LIVE SCAN</button>
+<button class="secondary action-btn" onclick="stopScan()"><svg><use href="#bw-stop"/></svg> STOP SCAN</button>
+<div class="signal-action-row"><button id="refreshScanBtn" class="secondary action-btn" onclick="refreshScan()" title="Run the scan again without clearing displayed signals">⟳ REFRESH SCAN</button><button id="resetSignalsBtn" class="secondary action-btn" onclick="resetSignals()" title="Clear all signals currently displayed">↺ RESET SIGNALS</button></div>
+<div id="progress"><div id="bar"></div></div>
+<p id="scanStatus" class="small">Scanner ready. Press START LIVE SCAN.</p>
+<div id="scanNow" class="scan-now" aria-live="polite"><span class="scan-now-label">CURRENTLY SCANNING</span><b id="scanNowCoins">Waiting for scan…</b></div>
+<div id="signals"></div>
+</section>
+
+
+
+
+
+
+
+
+
+<footer>BIG WHALE FUTURES SMART SCANNER PRO · MOBILE TRADING WORKSPACE</footer>
+</div>
+
+<div id="calculatorPage" class="app-tab-page" style="display:none">
+ <section class="card calculator-card">
+  <div class="tab-page-heading"><div class="section-title"><span class="section-icon"><svg><use href="#bw-calc"/></svg></span><div><p class="eyebrow">BIG WHALE · MONEY TOOLS</p><h2>MONEY MANAGEMENT</h2></div></div></div>
+  <iframe id="moneyManagementFrame" title="BIG WHALE Money Management Calculator" style="display:block;width:100%;height:calc(100dvh - 155px);min-height:650px;border:1px solid rgba(69,215,244,.28);border-radius:15px;background:#07111f;box-shadow:0 12px 32px rgba(0,0,0,.25)" loading="lazy"></iframe>
+ </section>
+</div>
+
+<div id="backtestPage" class="app-tab-page" style="display:none">
+ <section class="card">
+  <p class="eyebrow">BIG WHALE · STRATEGY TESTING</p>
+  <div class="section-title"><span class="section-icon"><svg><use href="#bw-chart"/></svg></span><div><p class="eyebrow">HISTORICAL STRATEGY ANALYSIS</p><h2>COIN BACKTEST</h2></div></div>
+  <p class="small">Select one coin and a testing period. Historical 4H, 1H and 15M candles are tested separately.</p>
+  <div class="field coin-search-field">
+   <label for="coinSearch"><svg class="inline-label-icon"><use href="#bw-coin"/></svg> Search Coin</label>
+   <input id="coinSearch" type="search" placeholder="Type coin name… e.g. BTC" autocomplete="off">
+   <div id="coinSuggestions" class="coin-suggestions" role="listbox" aria-label="Matching coins"></div>
+  </div>
+  <div class="compact-controls three">
+   <div class="field"><label><svg class="inline-label-icon"><use href="#bw-coin"/></svg> Select Coin</label><select id="coinSelect"><option value="">Load coin list first</option></select></div>
+   <div class="field"><label><svg class="inline-label-icon"><use href="#bw-clock"/></svg> Backtest Period</label><select id="periodSelect"><option value="7">7 DAYS</option><option value="14">14 DAYS</option><option value="30" selected>30 DAYS</option></select></div>
+   <div class="field"><label><svg class="inline-label-icon"><use href="#bw-target"/></svg> Minimum Confirmation</label><select id="btMinScore"><option value="80">80%</option><option value="85">85%</option><option value="90" selected>90%</option></select></div>
+  </div>
+  <button class="secondary" id="loadBtn" onclick="loadCoins()">LOAD COIN LIST</button>
+  <button id="backtestBtn" onclick="runBacktest()">RUN SELECTED COIN BACKTEST</button>
+  <p id="btStatus" class="small">Choose a coin and testing period.</p>
+  <div id="btProgress"></div><div id="btSummary"></div><div id="btTable" class="tablewrap"></div>
+ </section>
+</div>
+
+<nav id="bottomNav" class="bottom-nav" aria-label="Main navigation">
+ <button type="button" class="nav-tab active" data-tab="scanner" onclick="showAppTab('scanner')"><span><svg><use href="#bw-scan"/></svg></span><small>SCANNER</small></button>
+ <button type="button" class="nav-tab" data-tab="calculator" onclick="showAppTab('calculator')"><span><svg><use href="#bw-calc"/></svg></span><small>CALCULATOR</small></button>
+ <button type="button" class="nav-tab" data-tab="backtest" onclick="showAppTab('backtest')"><span><svg><use href="#bw-chart"/></svg></span><small>BACKTEST</small></button>
+ <button type="button" class="nav-tab" data-tab="marketchart" onclick="showAppTab('marketchart')"><span><svg><use href="#bw-chart"/></svg></span><small>CHART</small></button>
+</nav>
+
+<div id="chartPage" style="display:none">
+<section class="card chart-card">
+ <div id="marketCoinSearchPanel" class="market-coin-search">
+  <label for="marketCoinSearch">SEARCH USDT PERPETUAL COIN</label>
+  <input id="marketCoinSearch" type="search" placeholder="Type coin name or symbol… e.g. BTC" autocomplete="off">
+  <div id="marketCoinSuggestions" class="coin-suggestions" role="listbox" aria-label="Coin matches"></div>
+  <p class="small">Select a coin to open its live Binance Futures chart.</p>
+ </div>
+ <div class="chart-topbar">
+  <button class="secondary chart-back-icon" onclick="backToScanner()" aria-label="Back to scanner" title="Back to scanner">←</button>
+  <span class="chart-top-label">BIG WHALE · SINGLE CHART</span>
+  <span id="chartSide" class="side-pill">—</span>
+ </div>
+ <div class="chart-mode-switch" role="group" aria-label="Chart display mode">
+  <button id="signalChartModeBtn" class="chart-mode-btn active" onclick="setChartViewMode('signal')">SINGLE CHART</button>
+  <button id="multiChartModeBtn" class="chart-mode-btn" onclick="setChartViewMode('multi')">MULTI CHART</button>
+ </div>
+ <div class="chart-heading"><div><p class="eyebrow">CONFIRMED SIGNAL</p><h2 id="chartTitle">SELECTED SIGNAL</h2></div></div>
+ <p id="chartStatus" class="small">Search and select a coin to view its live chart.</p>
+ <div class="market-timeframes" role="group" aria-label="Chart timeframe">
+  <button type="button" class="market-tf active" data-tf="15m" onclick="setMarketTimeframe('15m')">15M</button>
+  <button type="button" class="market-tf" data-tf="1h" onclick="setMarketTimeframe('1h')">1H</button>
+  <button type="button" class="market-tf" data-tf="4h" onclick="setMarketTimeframe('4h')">4H</button>
+  <span class="market-chart-tools"><button type="button" onclick="zoomSignalChart(-1)" aria-label="Zoom out">−</button><button type="button" onclick="zoomSignalChart(1)" aria-label="Zoom in">＋</button><button type="button" onclick="fitSignalChart()">FIT</button></span>
+ </div>
+ <div class="chart-timeframe-label">15M</div>
+ <div class="chart-tools" aria-label="Chart tools">
+  <button class="secondary" onclick="zoomSignalChart(-1)" aria-label="Zoom out">−</button>
+  <button class="secondary" onclick="zoomSignalChart(1)" aria-label="Zoom in">＋</button>
+  <button class="secondary" onclick="fitSignalChart()">FIT</button>
+  <div id="positionToolsRow" class="position-tools-row" style="display:none">
+   <button id="longToolBtn" class="position-tool" onclick="setChartPositionSide(1)">LONG POSITION</button>
+   <button id="shortToolBtn" class="position-tool" onclick="setChartPositionSide(-1)">SHORT POSITION</button>
+  </div>
+ </div>
+ <div id="chart" aria-label="Interactive live candlestick chart with EMA overlays and trendlines"></div>
+ <div class="chartLevels">
+  <div class="level entry-level">ENTRY <b id="chartEntry">—</b></div>
+  <div class="level tp-level">TAKE PROFIT <b id="chartTP">—</b></div>
+  <div class="level sl-level">STOP LOSS <b id="chartSL">—</b></div>
+ </div>
+ <p class="small chart-footnote">15M · Drag to pan · ＋ / − to zoom · Multi Chart position tools are visual planning aids.</p>
+</section>
+</div>
+</main>
+
+<script>
+const API="https://fapi.binance.com";
+let MIN_SCORE=90; const MARGIN=1,LEVERAGE=50,POSITION=MARGIN*LEVERAGE,TP_MOVE=0.04,SL_MOVE=0.02;
+function setMinScore(value){const requested=Number(value);MIN_SCORE=[80,85,90].includes(requested)?requested:90;const el=document.getElementById("minScoreSelect");if(el)el.value=String(MIN_SCORE);document.getElementById("scanStatus").textContent=`Minimum live signal confirmation: ${MIN_SCORE}%`; }
+let symbols=[],scanning=false,autoTimer=null;
+let selectedSignal=null,chartTF="15m";
+
+function logMsg(s){}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function fmt(n,d=6){return Number(n).toLocaleString("en-US",{maximumFractionDigits:d});}
+function timeFmt(t){return new Date(t).toLocaleString();}
+async function getJSON(url){const r=await fetch(url);if(!r.ok)throw new Error("Binance API error "+r.status);return await r.json();}
+async function getExchangeSymbols(){const data=await getJSON(API+"/fapi/v1/exchangeInfo");return data.symbols.filter(x=>x.contractType==="PERPETUAL"&&x.quoteAsset==="USDT"&&x.status==="TRADING").map(x=>x.symbol).sort();}
+async function getCandles(sym,tf,limit=230){const data=await getJSON(`${API}/fapi/v1/klines?symbol=${sym}&interval=${tf}&limit=${limit}`);const now=Date.now();return data.filter(x=>Number(x[6])<now).map(x=>({t:+x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4],v:+x[5],closeTime:+x[6]}));}
+async function getHistorical(sym,tf,start,end){let all=[],cursor=start;while(cursor<end){const batch=await getJSON(`${API}/fapi/v1/klines?symbol=${sym}&interval=${tf}&startTime=${cursor}&endTime=${end}&limit=1000`);if(!batch.length)break;all=all.concat(batch);const last=Number(batch[batch.length-1][6]);if(last<cursor)break;cursor=last+1;if(batch.length<1000)break;}const now=Date.now(),map=new Map();all.forEach(x=>{if(+x[6]<now)map.set(+x[0],{t:+x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4],v:+x[5],closeTime:+x[6]});});return [...map.values()].sort((a,b)=>a.t-b.t);}
+function ema(v,p){let o=Array(v.length).fill(null);if(v.length<p)return o;let s=0;for(let i=0;i<p;i++)s+=v[i];let prev=s/p;o[p-1]=prev;const k=2/(p+1);for(let i=p;i<v.length;i++){prev=v[i]*k+prev*(1-k);o[i]=prev;}return o;}
+function sma(v,p){let o=Array(v.length).fill(null),s=0;for(let i=0;i<v.length;i++){s+=v[i];if(i>=p)s-=v[i-p];if(i>=p-1)o[i]=s/p;}return o;}
+function rsi(v,p=14){let o=Array(v.length).fill(null);if(v.length<=p)return o;let g=0,l=0;for(let i=1;i<=p;i++){const d=v[i]-v[i-1];if(d>0)g+=d;else l-=d;}let ag=g/p,al=l/p;o[p]=al===0?100:100-100/(1+ag/al);for(let i=p+1;i<v.length;i++){const d=v[i]-v[i-1];ag=(ag*(p-1)+Math.max(d,0))/p;al=(al*(p-1)+Math.max(-d,0))/p;o[i]=al===0?100:100-100/(1+ag/al);}return o;}
+function atr(c,p=14){return ema(c.map((x,i)=>i===0?x.h-x.l:Math.max(x.h-x.l,Math.abs(x.h-c[i-1].c),Math.abs(x.l-c[i-1].c))),p);}
+function indicators(c){const close=c.map(x=>x.c),volume=c.map(x=>x.v),e9=ema(close,9),e21=ema(close,21),e30=ema(close,30),e50=ema(close,50),e200=ema(close,200),s99=sma(close,99),r=rsi(close),a=atr(c),vSma=sma(volume,20),vwap=Array(c.length).fill(null);let day="",pv=0,vol=0;for(let i=0;i<c.length;i++){const d=new Date(c[i].t).toISOString().slice(0,10);if(d!==day){day=d;pv=0;vol=0;}const typ=(c[i].h+c[i].l+c[i].c)/3;pv+=typ*c[i].v;vol+=c[i].v;vwap[i]=vol?pv/vol:null;}return{e9,e21,e30,e50,e200,s99,r,a,vSma,vwap};}
+function direction(c,a,i){if(i<205)return 0;const x=c[i];if(a.e9[i]>a.e21[i]&&a.e21[i]>a.e50[i]&&a.e50[i]>a.e200[i]&&x.c>a.e200[i])return 1;if(a.e9[i]<a.e21[i]&&a.e21[i]<a.e50[i]&&a.e50[i]<a.e200[i]&&x.c<a.e200[i])return -1;return 0;}
+function atOrBefore(c,t){let lo=0,hi=c.length-1,ans=-1;while(lo<=hi){const m=(lo+hi)>>1;if(c[m].t<=t){ans=m;lo=m+1;}else hi=m-1;}return ans;}
+function scoreAt(c,a,i,dir){if(i<205||!dir)return null;let score=35;const x=c[i],p=c[i-1];if(dir===1&&a.e9[i]>a.e21[i]&&a.e21[i]>a.e50[i]&&x.c>a.e50[i])score+=15;if(dir===-1&&a.e9[i]<a.e21[i]&&a.e21[i]<a.e50[i]&&x.c<a.e50[i])score+=15;const prior=c.slice(Math.max(0,i-20),i);if(prior.length>=10){const hh=Math.max(...prior.map(z=>z.h)),ll=Math.min(...prior.map(z=>z.l));if(dir===1&&x.c>hh)score+=10;if(dir===-1&&x.c<ll)score+=10;}if(dir===1&&a.e9[i]>a.s99[i])score+=10;if(dir===-1&&a.e9[i]<a.s99[i])score+=10;if(dir===1&&a.e9[i]>a.e30[i])score+=5;if(dir===-1&&a.e9[i]<a.e30[i])score+=5;if(dir===1&&a.r[i]>50&&a.r[i]<75)score+=5;if(dir===-1&&a.r[i]<50&&a.r[i]>25)score+=5;if(dir===1&&x.c>a.vwap[i])score+=5;if(dir===-1&&x.c<a.vwap[i])score+=5;if(a.vSma[i]&&x.v>a.vSma[i])score+=5;if(dir===1&&x.l<Math.min(p.l,...c.slice(Math.max(0,i-5),i).map(z=>z.l))&&x.c>x.o)score+=5;if(dir===-1&&x.h>Math.max(p.h,...c.slice(Math.max(0,i-5),i).map(z=>z.h))&&x.c<x.o)score+=5;if(i>=2&&dir===1&&c[i].l>c[i-2].h)score+=5;if(i>=2&&dir===-1&&c[i].h<c[i-2].l)score+=5;return Math.min(100,score);}
+function buildSignal(sym,price,dir,score,time){const entry=price,sl=dir===1?entry*(1-SL_MOVE):entry*(1+SL_MOVE),tp=dir===1?entry*(1+TP_MOVE):entry*(1-TP_MOVE);return{sym,dir,score,entry,sl,tp,time};}
+function currentSignal(sym,c4,c1,c15){const a4=indicators(c4),a1=indicators(c1),a15=indicators(c15),n4=c4.length-1,n1=c1.length-1,n15=c15.length-1,d4=direction(c4,a4,n4),d1=direction(c1,a1,n1);if(!d4||d4!==d1)return null;const score=scoreAt(c15,a15,n15,d4);return score===null||score<MIN_SCORE?null:buildSignal(sym,c15[n15].c,d4,score,c15[n15].t);}
+function renderSignal(s,index){
+ const side=s.dir===1?"BUY":"SELL";
+ return `<div class="signal ${side.toLowerCase()}">
+ <div class="signal-top"><div><span class="eyebrow">CONFIRMED SIGNAL</span><h3 class="${side==="BUY"?"green":"red"}">${side} · ${escapeHtml(s.sym)}</h3></div><span class="score-pill">${s.score}%</span></div>
+ <div class="details price-details">
+ <div>ENTRY PRICE<b>${fmt(s.entry,8)}</b></div>
+ <div>TAKE PROFIT<b class="green">${fmt(s.tp,8)}</b></div>
+ <div>STOP LOSS<b class="red">${fmt(s.sl,8)}</b></div>
+ </div>
+ <p class="small">Signal time: ${timeFmt(s.time)}</p>
+ <button class="signalOpen" onclick="showChartPage(${index})">VIEW CHART</button>
+ </div>`;
+}
+let latestSignals=[];
+const activeScanCoins=new Set();
+function updateScanNow(){
+ const box=document.getElementById("scanNow"),label=document.getElementById("scanNowCoins");
+ if(!box||!label)return;
+ const names=[...activeScanCoins];
+ box.classList.toggle("scanning",names.length>0);
+ label.textContent=names.length?names.join(" · "):(scanning?"Preparing next coins…":"Waiting for scan…");
+}
+async function startScan(preserveExisting=false){
+ if(scanning)return;
+ document.body.classList.add("scanner-mode");
+ if(!preserveExisting)document.body.classList.remove("scanner-has-signals");
+ scanning=true;
+ const scanBtn=document.getElementById("scanBtn");
+ const refreshBtn=document.getElementById("refreshScanBtn");
+ scanBtn.disabled=true;
+ if(refreshBtn)refreshBtn.disabled=true;
+ if(!preserveExisting){document.getElementById("signals").innerHTML="<p class='small'>Waiting for the first confirmed signal…</p>";latestSignals=[];}
+ try{
+  if(!symbols.length){document.getElementById("scanStatus").textContent="Loading Binance USDT perpetual coin list…";symbols=await getExchangeSymbols();}
+  logMsg((preserveExisting?"Live scan refreshed.":"Live scan started.")+" Coins: "+symbols.length);
+  let scanned=0;
+  for(let i=0;i<symbols.length&&scanning;i+=3){
+   const batch=symbols.slice(i,i+3);
+   document.getElementById("scanStatus").textContent=`Scanning ${Math.min(i+batch.length,symbols.length)} / ${symbols.length} · Signals found: ${latestSignals.length}`;
+   document.getElementById("bar").style.width=((i+batch.length)/symbols.length*100)+"%";
+   await Promise.all(batch.map(async sym=>{
+    activeScanCoins.add(sym);
+    updateScanNow();
+    try{
+     const [c4,c1,c15]=await Promise.all([getCandles(sym,"4h",230),getCandles(sym,"1h",230),getCandles(sym,"15m",230)]);
+     const signal=currentSignal(sym,c4,c1,c15);
+     if(signal){
+      document.body.classList.add("scanner-has-signals");
+      const existingIndex=latestSignals.findIndex(item=>item.sym===sym);
+      if(existingIndex>=0)latestSignals[existingIndex]=signal;
+      else latestSignals.push(signal);
+      document.getElementById("signals").innerHTML=latestSignals.map(renderSignal).join("");
+     }
+    }catch(e){logMsg(sym+": "+e.message);}
+    activeScanCoins.delete(sym);
+    updateScanNow();
+    scanned++;
+    document.getElementById("scanStatus").textContent=`Scanning ${scanned} / ${symbols.length} · ${latestSignals.length} signal(s) shown`;
+    document.getElementById("bar").style.width=(scanned/symbols.length*100)+"%";
+   }));
+   await new Promise(r=>setTimeout(r,180));
+  }
+  if(scanning){
+   document.getElementById("scanStatus").textContent=`Scan completed. ${scanned} coins checked · ${latestSignals.length} signal(s) shown.`;
+   if(!latestSignals.length&&!preserveExisting)document.getElementById("signals").innerHTML=`<p class="small yellow">No ${MIN_SCORE}%+ confirmed signals found in this scan.</p>`;
+   logMsg((preserveExisting?"Scan refresh completed.":"Scan completed.")+" Signals shown: "+latestSignals.length);
+  }else{
+   document.getElementById("scanStatus").textContent=`Scan stopped. ${scanned} coins checked · ${latestSignals.length} signal(s) shown.`;
+   if(!latestSignals.length)document.getElementById("signals").innerHTML="<p class='small yellow'>Scan stopped before any qualifying signal was found.</p>";
+  }
+ }catch(e){document.getElementById("scanStatus").textContent="Scanner error: "+e.message;logMsg("Scanner error: "+e.message);}
+ finally{scanning=false;activeScanCoins.clear();updateScanNow();scanBtn.disabled=false;if(refreshBtn)refreshBtn.disabled=false;}
+}
+function refreshScan(){startScan(true);}
+function resetSignals(){
+ latestSignals=[];
+ const signalsEl=document.getElementById("signals");
+ if(signalsEl)signalsEl.innerHTML="<p class='small'>Signals cleared. Start a new scan to find fresh signals.</p>";
+ document.body.classList.remove("scanner-has-signals");
+ const status=document.getElementById("scanStatus");
+ if(status)status.textContent=scanning?"Displayed signals reset. Scanner is still running.":"Signals reset. Scanner ready.";
+ logMsg("Displayed signals reset by user.");
+} 
+function stopScan(){scanning=false;document.getElementById("scanStatus").textContent="Stop requested.";document.getElementById("scanBtn").disabled=false;}
+function setupAutoScan(){if(autoTimer)clearInterval(autoTimer);const mins=Number(document.getElementById("autoScan").value);if(mins>0)autoTimer=setInterval(()=>{if(!scanning)startScan();},mins*60000);}
+document.getElementById("autoScan").addEventListener("change",setupAutoScan);
+
+function setupBacktestPicker(selectId,searchable){
+ const select=document.getElementById(selectId);if(!select||select.dataset.pickerReady)return;
+ select.dataset.pickerReady="1";
+ const wrap=document.createElement("div");wrap.className="backtest-picker";
+ select.parentNode.insertBefore(wrap,select);wrap.appendChild(select);
+ const trigger=document.createElement("button");trigger.type="button";trigger.className="picker-trigger";trigger.textContent=select.options[select.selectedIndex]?.text||"Select";
+ const menu=document.createElement("div");menu.className="picker-menu";
+ const list=document.createElement("div");menu.appendChild(list);wrap.append(trigger,menu);
+ function render(){
+  list.innerHTML="";const q=selectId==="coinSelect"?(document.getElementById("coinSearch")?.value||"").trim().toUpperCase():"";let count=0;
+  [...select.options].forEach(opt=>{if(!opt.value||!opt.text.toUpperCase().includes(q))return;count++;
+   const b=document.createElement("button");b.type="button";b.className="picker-option"+(opt.selected?" selected":"");b.textContent=opt.text;
+   b.addEventListener("click",()=>{select.value=opt.value;select.dispatchEvent(new Event("change",{bubbles:true}));trigger.textContent=opt.text;menu.classList.remove("open");render();});list.appendChild(b);
+  });
+  if(!count){const empty=document.createElement("div");empty.className="picker-empty";empty.textContent="No matching coins";list.appendChild(empty);}
+ }
+ trigger.addEventListener("click",()=>{const opening=!menu.classList.contains("open");document.querySelectorAll(".picker-menu.open").forEach(x=>x.classList.remove("open"));menu.classList.toggle("open",opening);if(opening)render();});
+ select.addEventListener("change",()=>{trigger.textContent=select.options[select.selectedIndex]?.text||"Select";render();});
+ render();
+}
+function refreshBacktestPicker(selectId){
+ const select=document.getElementById(selectId);if(!select)return;
+ if(!select.dataset.pickerReady){setupBacktestPicker(selectId,false);return;}
+ const wrap=select.parentElement,trigger=wrap.querySelector(".picker-trigger");
+ trigger.textContent=select.options[select.selectedIndex]?.text||"Select";
+ const list=wrap.querySelector(".picker-menu > div:last-child");
+ if(list){
+  list.innerHTML="";
+  const q=selectId==="coinSelect"?(document.getElementById("coinSearch")?.value||"").trim().toUpperCase():"";
+  let count=0;
+  [...select.options].forEach(opt=>{if(!opt.value||!opt.text.toUpperCase().includes(q))return;count++;const b=document.createElement("button");b.type="button";b.className="picker-option"+(opt.selected?" selected":"");b.textContent=opt.text;b.addEventListener("click",()=>{select.value=opt.value;select.dispatchEvent(new Event("change",{bubbles:true}));});list.appendChild(b);});
+  if(!count){const empty=document.createElement("div");empty.className="picker-empty";empty.textContent="No matching coins";list.appendChild(empty);}
+ }
+}
+function renderCoinSuggestions(){
+ const input=document.getElementById("coinSearch"),box=document.getElementById("coinSuggestions"),select=document.getElementById("coinSelect");
+ if(!input||!box||!select)return;
+ const q=input.value.trim().toUpperCase();
+ box.innerHTML="";
+ if(!q){box.classList.remove("open");return;}
+ const matches=[...select.options].filter(o=>o.value&&o.text.toUpperCase().includes(q)).slice(0,30);
+ if(!matches.length){const empty=document.createElement("div");empty.className="coin-suggestion-empty";empty.textContent="No matching coins";box.appendChild(empty);}
+ matches.forEach(opt=>{
+  const b=document.createElement("button");b.type="button";b.className="coin-suggestion"+(opt.selected?" selected":"");b.textContent=opt.text;
+  b.addEventListener("click",()=>{
+   select.value=opt.value;
+   select.dispatchEvent(new Event("change",{bubbles:true}));
+   input.value=opt.text;
+   box.classList.remove("open");
+   refreshBacktestPicker("coinSelect");
+  });
+  box.appendChild(b);
+ });
+ box.classList.add("open");
+}
+document.getElementById("coinSearch").addEventListener("input",renderCoinSuggestions);
+document.getElementById("coinSearch").addEventListener("focus",renderCoinSuggestions);
+document.addEventListener("click",e=>{
+ if(!e.target.closest(".coin-search-field"))document.getElementById("coinSuggestions")?.classList.remove("open");
+ if(!e.target.closest(".backtest-picker"))document.querySelectorAll(".picker-menu.open").forEach(x=>x.classList.remove("open"));
+});
+setupBacktestPicker("autoScan",false);
+setupBacktestPicker("minScoreSelect",false);
+setupBacktestPicker("periodSelect",false);
+setupBacktestPicker("btMinScore",false);
+setupBacktestPicker("coinSelect",false);
+
+async function loadCoins(){const btn=document.getElementById("loadBtn");btn.disabled=true;document.getElementById("btStatus").textContent="Loading Binance USDT perpetual coins...";try{symbols=await getExchangeSymbols();document.getElementById("coinSelect").innerHTML=symbols.map(s=>`<option value="${s}">${s}</option>`).join("");refreshBacktestPicker("coinSelect");renderCoinSuggestions();document.getElementById("btStatus").textContent=`Loaded ${symbols.length} USDT perpetual coins. Select one coin and period.`;logMsg("Coin list loaded: "+symbols.length);}catch(e){document.getElementById("btStatus").textContent="Could not load coins: "+e.message;logMsg("Coin list error: "+e.message);}finally{btn.disabled=false;}}
+function historicalScore(sym,t,c4,a4,c1,a1,c15,a15,index15,minScore=MIN_SCORE){const k4=atOrBefore(c4,t),k1=atOrBefore(c1,t);if(k4<205||k1<205)return null;const d4=direction(c4,a4,k4),d1=direction(c1,a1,k1);if(!d4||d4!==d1)return null;const score=scoreAt(c15,a15,index15,d4);return score===null||score<minScore?null:buildSignal(sym,c15[index15].c,d4,score,c15[index15].t);}
+async function runBacktest(){const sym=document.getElementById("coinSelect").value,days=Number(document.getElementById("periodSelect").value),btMinScore=Number(document.getElementById("btMinScore").value)||90;if(!sym){bwAlert("Please load and select a coin first.","Coin not selected");return;}const btn=document.getElementById("backtestBtn");btn.disabled=true;document.getElementById("btSummary").innerHTML="";document.getElementById("btTable").innerHTML="";document.getElementById("btStatus").textContent=`Preparing ${days}-day backtest for ${sym}...`;try{const end=Date.now(),cutoff=end-days*86400000;const[c4,c1,c15]=await Promise.all([getHistorical(sym,"4h",cutoff-45*86400000,end),getHistorical(sym,"1h",cutoff-12*86400000,end),getHistorical(sym,"15m",cutoff-3*86400000,end)]);document.getElementById("btStatus").textContent="Loaded candles. Calculating historical signals...";document.getElementById("btProgress").textContent=`4H: ${c4.length} candles · 1H: ${c1.length} candles · 15M: ${c15.length} candles`;if(c4.length<210||c1.length<210||c15.length<210)throw new Error("Not enough historical candles returned by Binance.");const a4=indicators(c4),a1=indicators(c1),a15=indicators(c15),trades=[];let wins=0,losses=0,opens=0,totalProfit=0,totalLoss=0,i=0;while(i<c15.length){const candle=c15[i];if(candle.t<cutoff){i++;continue;}const sig=historicalScore(sym,candle.t,c4,a4,c1,a1,c15,a15,i,btMinScore);if(!sig){i++;continue;}let result="OPEN",exitIndex=-1,exitPrice=null;for(let j=i+1;j<c15.length;j++){const bar=c15[j],hitTP=sig.dir===1?bar.h>=sig.tp:bar.l<=sig.tp,hitSL=sig.dir===1?bar.l<=sig.sl:bar.h>=sig.sl;if(hitTP&&hitSL){result="LOSS";exitIndex=j;exitPrice=sig.sl;break;}if(hitSL){result="LOSS";exitIndex=j;exitPrice=sig.sl;break;}if(hitTP){result="WIN";exitIndex=j;exitPrice=sig.tp;break;}}let pnl=0;if(result==="WIN"){pnl=2;wins++;totalProfit+=2;}else if(result==="LOSS"){pnl=-1;losses++;totalLoss+=1;}else opens++;trades.push({...sig,result,pnl,exitIndex,exitPrice});if(result==="OPEN")break;i=exitIndex+1;}const closed=wins+losses,winRate=closed?wins/closed*100:0,net=totalProfit-totalLoss;document.getElementById("btSummary").innerHTML=`<h3>${escapeHtml(sym)} · ${days} DAY BACKTEST · ${btMinScore}% FILTER</h3><div class="statgrid"><div class="stat"><span>Total Trades</span><b>${trades.length}</b></div><div class="stat"><span>Wins</span><b class="green">${wins}</b></div><div class="stat"><span>Losses</span><b class="red">${losses}</b></div><div class="stat"><span>Open / Unresolved</span><b class="yellow">${opens}</b></div><div class="stat"><span>Win Rate (closed trades)</span><b>${winRate.toFixed(2)}%</b></div><div class="stat"><span>Total Profit</span><b class="green">+$${fmt(totalProfit,2)}</b></div><div class="stat"><span>Total Loss</span><b class="red">-$${fmt(totalLoss,2)}</b></div><div class="stat"><span>Net PNL</span><b class="${net>=0?"green":"red"}">${net>=0?"+":""}$${fmt(net,2)}</b></div></div><p class="small">Modelled PNL: each WIN = +$2 (+200% on $1 margin); each LOSS = -$1 (-100% on $1 margin). OPEN trades have no PNL. Fees, funding, slippage and liquidation are excluded.</p>`;document.getElementById("btTable").innerHTML=`<h3>Historical Trade Results</h3><table><thead><tr><th>#</th><th>Signal Time</th><th>Side</th><th>Score</th><th>Entry</th><th>SL</th><th>TP</th><th>Result</th><th>PNL</th><th>Exit Time</th></tr></thead><tbody>${trades.map((t,n)=>`<tr><td>${n+1}</td><td>${timeFmt(t.time)}</td><td class="${t.dir===1?"green":"red"}">${t.dir===1?"BUY":"SELL"}</td><td>${t.score}%</td><td>${fmt(t.entry)}</td><td>${fmt(t.sl)}</td><td>${fmt(t.tp)}</td><td class="${t.result==="WIN"?"green":t.result==="LOSS"?"red":"yellow"}">${t.result}</td><td>${t.result==="OPEN"?"—":(t.pnl>0?"+":"")+"$"+fmt(t.pnl,2)}</td><td>${t.exitIndex>=0?timeFmt(c15[t.exitIndex].t):"—"}</td></tr>`).join("")}</tbody></table>`;document.getElementById("btStatus").textContent=`Backtest completed: ${sym} · ${days} days · ${btMinScore}% minimum confirmation · ${trades.length} trades.`;logMsg(`Backtest completed: ${sym}, ${days} days, ${btMinScore}% minimum confirmation, ${trades.length} trades.`);}catch(e){document.getElementById("btStatus").textContent="Backtest error: "+e.message;logMsg("Backtest error: "+e.message);}finally{btn.disabled=false;}}
+
+/* Three-section mobile app navigation */
+let activeAppTab="scanner",calculatorLoaded=false;
+function showAppTab(tab){
+ document.body.classList.remove("chart-mode","market-chart-mode");
+ activeAppTab=tab;
+ if(tab!=="marketchart"&&marketRefreshTimer){clearInterval(marketRefreshTimer);marketRefreshTimer=null;}
+ document.body.classList.toggle("scanner-mode",tab==="scanner");
+ document.body.classList.toggle("calculator-mode",tab==="calculator");
+ document.getElementById("scannerPage").style.display=tab==="scanner"?"block":"none";
+ document.getElementById("calculatorPage").style.display=tab==="calculator"?"block":"none";
+ document.getElementById("backtestPage").style.display=tab==="backtest"?"block":"none";
+ document.getElementById("chartPage").style.display=tab==="marketchart"?"block":"none";
+ document.body.classList.toggle("chart-mode",tab==="marketchart");
+ document.body.classList.toggle("market-chart-mode",tab==="marketchart");
+ if(tab==="marketchart")initMarketChartTab();
+ document.getElementById("bottomNav").style.display="grid";
+ document.querySelectorAll(".nav-tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+ if(tab==="calculator")loadMoneyCalculator();
+ window.scrollTo(0,0);
+}
+function loadMoneyCalculator(){
+ if(calculatorLoaded)return;
+ const frame=document.getElementById("moneyManagementFrame");
+ if(!frame||!window.MONEY_MANAGEMENT_PAYLOAD)return;
+ const binary=atob(window.MONEY_MANAGEMENT_PAYLOAD);
+ const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+ frame.srcdoc=new TextDecoder().decode(bytes);
+ calculatorLoaded=true;
+}
+
+/* Interactive selected-signal chart with zoom, pan and Long/Short position overlays. */
+let chartRequestId=0;
+let chartCandles=[];
+let chartVisibleCount=48;
+let chartEndIndex=0;
+let chartPositionSide=1;
+let chartViewMode="signal";
+let chartPointerStart=null;
+
+function priceText(n){
+ const x=Number(n);
+ if(!Number.isFinite(x))return "—";
+ return x.toLocaleString("en-US",{maximumFractionDigits:10});
+}
+function getChartPositionLevels(sig,side){
+ if(side===sig.dir)return {entry:sig.entry,tp:sig.tp,sl:sig.sl};
+ return {
+  entry:sig.entry,
+  tp:side===1?sig.entry*(1+TP_MOVE):sig.entry*(1-TP_MOVE),
+  sl:side===1?sig.entry*(1-SL_MOVE):sig.entry*(1+SL_MOVE)
+ };
+}
+function updateChartPositionUI(){
+ if(!selectedSignal)return;
+ chartPositionSide=chartViewMode==="signal"?selectedSignal.dir:chartPositionSide;
+ const levels=getChartPositionLevels(selectedSignal,chartPositionSide);
+ document.getElementById("chartEntry").textContent=priceText(levels.entry);
+ document.getElementById("chartTP").textContent=priceText(levels.tp);
+ document.getElementById("chartSL").textContent=priceText(levels.sl);
+ const sideEl=document.getElementById("chartSide");
+ sideEl.textContent=chartPositionSide===1?"LONG POSITION":"SHORT POSITION";
+ sideEl.className="side-pill "+(chartPositionSide===1?"buy":"sell");
+ const longBtn=document.getElementById("longToolBtn");
+ const shortBtn=document.getElementById("shortToolBtn");
+ const positionToolsRow=document.getElementById("positionToolsRow");
+ positionToolsRow.style.display=chartViewMode==="multi"?"grid":"none";
+ longBtn.className="position-tool"+(chartPositionSide===1?" active-long":"");
+ shortBtn.className="position-tool"+(chartPositionSide===-1?" active-short":"");
+ document.getElementById("signalChartModeBtn").classList.toggle("active",chartViewMode==="signal");
+ document.getElementById("multiChartModeBtn").classList.toggle("active",chartViewMode==="multi");
+ document.getElementById("chartStatus").textContent=`${selectedSignal.dir===1?"BUY":"SELL"} SIGNAL · ${selectedSignal.score}% CONFIRMATION · ${chartViewMode==="signal"?"SIGNAL POSITION ONLY":"MULTI CHART · LONG / SHORT SWITCHABLE"}`;
+}
+function setChartViewMode(mode){
+ if(!selectedSignal)return;
+ chartViewMode=mode==="multi"?"multi":"signal";
+ if(chartViewMode==="signal")chartPositionSide=selectedSignal.dir;
+ updateChartPositionUI();
+ renderSignalChart();
+}
+function setChartPositionSide(side){
+ if(chartViewMode!=="multi")return;
+ chartPositionSide=side===1?1:-1;
+ updateChartPositionUI();
+ renderSignalChart();
+}
+function zoomSignalChart(direction){
+ if(!chartCandles.length)return;
+ const oldCount=chartVisibleCount;
+ chartVisibleCount=direction>0?Math.max(14,Math.round(oldCount*.72)):Math.min(chartCandles.length,Math.round(oldCount*1.38));
+ chartEndIndex=Math.min(chartCandles.length,Math.max(chartVisibleCount,chartEndIndex));
+ renderSignalChart();
+}
+function fitSignalChart(){
+ if(!chartCandles.length)return;
+ chartVisibleCount=chartCandles.length;
+ chartEndIndex=chartCandles.length;
+ renderSignalChart();
+}
+function panSignalChart(delta){
+ if(!chartCandles.length)return;
+ chartEndIndex=Math.max(chartVisibleCount,Math.min(chartCandles.length,chartEndIndex+delta));
+ renderSignalChart();
+}
+function renderMarketCandlesOnly(){
+ const host=document.getElementById("chart");
+ if(!host||!chartCandles.length)return;
+ const count=Math.min(chartVisibleCount,chartCandles.length);
+ const end=Math.max(count,Math.min(chartCandles.length,chartEndIndex||chartCandles.length));
+ const start=Math.max(0,end-count),candles=chartCandles.slice(start,end);
+ const W=Math.max(host.clientWidth||340,300),H=Math.max(host.clientHeight||400,240);
+ const pad={l:8,r:76,t:18,b:25};
+ const ema=(period)=>{const k=2/(period+1);let prev=null;return chartCandles.map(c=>{prev=prev===null?c.c:(c.c*k+prev*(1-k));return prev;});};
+ const ema9=ema(9),ema30=ema(30),ema99=ema(99);
+ // Confirmed pivot points: green rising-support trendline and red falling-resistance trendline.
+ const pivotLen=15, highs=[],lows=[];
+ for(let i=pivotLen;i<chartCandles.length-pivotLen;i++){
+  const c=chartCandles[i];let isHigh=true,isLow=true;
+  for(let j=i-pivotLen;j<=i+pivotLen;j++)if(j!==i){if(chartCandles[j].h>=c.h)isHigh=false;if(chartCandles[j].l<=c.l)isLow=false;if(!isHigh&&!isLow)break;}
+  if(isHigh)highs.push({i,p:c.h});if(isLow)lows.push({i,p:c.l});
+ }
+ const pairLine=(arr)=>arr.length>=2?arr.slice(-2):null;
+ const highPair=pairLine(highs),lowPair=pairLine(lows);
+ const lineValue=(pair,index)=>{if(!pair)return null;const [a,b]=pair;return a.p+(b.p-a.p)*(index-a.i)/(b.i-a.i);};
+ const values=[...candles.flatMap(c=>[c.h,c.l]),...ema9.slice(start,end),...ema30.slice(start,end),...ema99.slice(start,end)];
+ [highPair,lowPair].forEach(pair=>{if(pair){values.push(lineValue(pair,start),lineValue(pair,end-1),lineValue(pair,end+Math.max(10,Math.round(count*.25))));}});
+ let min=Math.min(...values),max=Math.max(...values);if(!Number.isFinite(min)||!Number.isFinite(max)||max<=min){min*=.999;max*=1.001;}
+ const extra=(max-min)*.08||Math.abs(max)*.001||1;min-=extra;max+=extra;
+ const plotW=W-pad.l-pad.r,plotH=H-pad.t-pad.b;
+ const y=v=>pad.t+(max-v)/(max-min)*plotH;
+ const step=plotW/Math.max(candles.length,1),bodyW=Math.max(2,Math.min(11,step*.68));
+ let grid="";
+ for(let i=0;i<=5;i++){
+  const yy=pad.t+plotH*i/5,price=max-(max-min)*i/5;
+  grid+=`<line x1="${pad.l}" y1="${yy}" x2="${W-pad.r}" y2="${yy}" stroke="#e5e9ef" stroke-width="1"/>`;
+  grid+=`<text x="${W-pad.r+5}" y="${yy+3}" fill="#526071" font-size="9">${priceText(price)}</text>`;
+ }
+ let sticks="";
+ candles.forEach((c,i)=>{
+  const x=pad.l+i*step+step/2,up=c.c>=c.o,color=up?"#16c784":"#ea3943";
+  const top=y(Math.max(c.o,c.c)),bottom=y(Math.min(c.o,c.c));
+  sticks+=`<line x1="${x}" y1="${y(c.h)}" x2="${x}" y2="${y(c.l)}" stroke="${color}" stroke-width="1.25"/>`;
+  sticks+=`<rect x="${x-bodyW/2}" y="${top}" width="${bodyW}" height="${Math.max(1.4,bottom-top)}" fill="${color}" rx=".6"/>`;
+ });
+ const emaPath=(arr,color,width,glow=false)=>{
+  const pts=[];for(let i=start;i<end;i++){const x=pad.l+(i-start)*step+step/2;pts.push(`${x.toFixed(2)},${y(arr[i]).toFixed(2)}`);}if(pts.length<2)return "";
+  const d="M"+pts.join(" L");
+  return (glow?`<path d="${d}" fill="none" stroke="${color==="#111111"?"#f1f5f9":"#3b82f6"}" stroke-width="${width+4}" opacity="${color==="#111111"?".9":".24"}" stroke-linecap="round" stroke-linejoin="round"/>`:"")+`<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ };
+ const trendPath=(pair,color)=>{
+  if(!pair)return "";const [a,b]=pair;
+  const left=Math.max(start,b.i),right=Math.max(left,end-1);
+  const x1=pad.l+(left-start)*step+step/2,x2=pad.l+(right-start)*step+step/2;
+  const y1=y(lineValue(pair,left)),y2=y(lineValue(pair,right));
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="2.6" stroke-linecap="round"/>`;
+ };
+ const overlays=trendPath(lowPair,"#16c784")+trendPath(highPair,"#ea3943")+
+  emaPath(ema99,"#111111",4,true)+emaPath(ema30,"#268bff",2.5)+emaPath(ema9,"#ffd600",2.1,true);
+ // Compact crossover tags: BUY/SELL = EMA 9 vs EMA 99; LONG/SHORT = EMA 9 vs EMA 30.
+ let signalTags="";
+ for(let i=Math.max(1,start);i<end;i++){
+  const x=pad.l+(i-start)*step+step/2;
+  const buy=ema9[i]>ema99[i]&&ema9[i-1]<=ema99[i-1];
+  const sell=ema9[i]<ema99[i]&&ema9[i-1]>=ema99[i-1];
+  const long=ema9[i]>ema30[i]&&ema9[i-1]<=ema30[i-1];
+  const short=ema9[i]<ema30[i]&&ema9[i-1]>=ema30[i-1];
+  // BUY and LONG tags sit below their signal candle; SELL and SHORT sit above.
+  if(buy||sell){
+   const yy=buy?Math.min(H-pad.b-8,y(chartCandles[i].l)+15):Math.max(pad.t+12,y(chartCandles[i].h)-15);
+   const label=buy?"BUY":"SELL",col=buy?"#159957":"#d93646";
+   signalTags+=`<g><rect x="${x-14}" y="${yy-8}" width="28" height="15" rx="4" fill="${col}"/><text x="${x}" y="${yy+2.5}" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">${label}</text></g>`;
+  }
+  if(long||short){
+   const yy=long?Math.min(H-pad.b-8,y(chartCandles[i].l)+31):Math.max(pad.t+27,y(chartCandles[i].h)-31);
+   const label=long?"LONG":"SHORT",col=long?"#16834d":"#c52f42";
+   signalTags+=`<g><rect x="${x-15}" y="${yy-8}" width="30" height="15" rx="4" fill="${col}"/><text x="${x}" y="${yy+2.5}" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff">${label}</text></g>`;
+  }
+ }
+ const last=candles[candles.length-1],lastY=y(last.c),lastColor=last.c>=last.o?"#16c784":"#ea3943";
+ const priceLine=`<line x1="${pad.l}" y1="${lastY}" x2="${W-pad.r}" y2="${lastY}" stroke="${lastColor}" stroke-width="1" stroke-dasharray="3 3"/><rect x="${W-pad.r+1}" y="${lastY-9}" width="${pad.r-2}" height="18" rx="3" fill="${lastColor}"/><text x="${W-pad.r+4}" y="${lastY+3}" fill="#fff" font-size="8.5" font-weight="700">${priceText(last.c)}</text>`;
+ const firstTime=new Date(candles[0].t).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+ const lastTime=new Date(last.t).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+ const legend=`<g font-size="9" font-weight="700"><text x="${pad.l+2}" y="12" fill="#16c784">BUY TREND</text><text x="${pad.l+68}" y="12" fill="#ea3943">SELL TREND</text><text x="${pad.l+150}" y="12" fill="#f1f5f9">EMA 99</text><text x="${pad.l+205}" y="12" fill="#268bff">EMA 30</text><text x="${pad.l+260}" y="12" fill="#ffd600">EMA 9</text></g>`;
+ host.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${marketChartSymbol} live ${chartTF} candlestick chart with trendlines and EMA 9, EMA 30 and EMA 99"><rect width="${W}" height="${H}" fill="#ffffff"/>${grid}${sticks}${overlays}${signalTags}${priceLine}${legend}<text x="${pad.l}" y="${H-7}" fill="#526071" font-size="9">${firstTime}</text><text x="${W-pad.r}" y="${H-7}" text-anchor="end" fill="#526071" font-size="9">${lastTime}</text></svg>`;
+}
+
+function renderSignalChart(){
+ if(activeAppTab==="marketchart"){renderMarketCandlesOnly();return;}
+ const host=document.getElementById("chart"),sig=selectedSignal;
+ if(!host||!sig||!chartCandles.length)return;
+ const visibleCount=Math.min(chartVisibleCount,chartCandles.length);
+ const end=Math.max(visibleCount,Math.min(chartCandles.length,chartEndIndex||chartCandles.length));
+ const start=Math.max(0,end-visibleCount);
+ const candles=chartCandles.slice(start,end);
+ const W=Math.max(host.clientWidth||320,300),H=Math.max(host.clientHeight||420,235);
+ const pad={l:8,r:105,t:18,b:22};
+ const levels=getChartPositionLevels(sig,chartPositionSide);
+ const prices=[];
+ candles.forEach(c=>prices.push(c.h,c.l));
+ prices.push(levels.entry,levels.tp,levels.sl);
+ let min=Math.min(...prices),max=Math.max(...prices);
+ if(!Number.isFinite(min)||!Number.isFinite(max)||max<=min){min=levels.sl;max=levels.tp;}
+ const extra=(max-min)*.12||Math.abs(max)*.002||1;
+ min-=extra;max+=extra;
+ const plotW=W-pad.l-pad.r,plotH=H-pad.t-pad.b;
+ const y=v=>pad.t+(max-v)/(max-min)*plotH;
+ const step=plotW/Math.max(candles.length,1),bodyW=Math.max(3,Math.min(10,step*.68));
+ let grid="";
+ for(let i=0;i<=5;i++){
+  const yy=pad.t+plotH*i/5,price=max-(max-min)*i/5;
+  grid+=`<line x1="${pad.l}" y1="${yy}" x2="${W-pad.r}" y2="${yy}" stroke="#e7ebf0" stroke-width="1"/>`;
+  grid+=`<text x="${W-pad.r+5}" y="${yy+3.5}" fill="#667085" font-size="9">${priceText(price)}</text>`;
+ }
+ let sticks="";
+ candles.forEach((c,i)=>{
+  const x=pad.l+i*step+step/2,up=c.c>=c.o,color=up?"#16a36a":"#e04452";
+  const top=y(Math.max(c.o,c.c)),bottom=y(Math.min(c.o,c.c));
+  sticks+=`<line x1="${x}" y1="${y(c.h)}" x2="${x}" y2="${y(c.l)}" stroke="${color}" stroke-width="1.4"/>`;
+  sticks+=`<rect x="${x-bodyW/2}" y="${top}" width="${bodyW}" height="${Math.max(1.5,bottom-top)}" fill="${color}" rx=".8"/>`;
+ });
+ const x0=pad.l+plotW*.56,x1=W-pad.r;
+ const entryY=y(levels.entry),tpY=y(levels.tp),slY=y(levels.sl);
+ const positionOverlay=`<rect x="${x0}" y="${Math.min(entryY,tpY)}" width="${Math.max(4,x1-x0)}" height="${Math.max(2,Math.abs(entryY-tpY))}" fill="#16c784" opacity=".13"/>
+ <rect x="${x0}" y="${Math.min(entryY,slY)}" width="${Math.max(4,x1-x0)}" height="${Math.max(2,Math.abs(entryY-slY))}" fill="#ea3943" opacity=".13"/>
+ <line x1="${x0}" y1="${pad.t}" x2="${x0}" y2="${H-pad.b}" stroke="#667085" stroke-dasharray="3 4" opacity=".65"/>`;
+ const levelDefs=[
+  {name:"ENTRY",value:levels.entry,color:"#d69e00",dash:""},
+  {name:"TP",value:levels.tp,color:"#12a66a",dash:"5 4"},
+  {name:"SL",value:levels.sl,color:"#dc3545",dash:"5 4"}
+ ];
+ let levelSvg="";
+ levelDefs.forEach(a=>{
+  const yy=y(a.value);
+  levelSvg+=`<line x1="${pad.l}" y1="${yy}" x2="${W-pad.r}" y2="${yy}" stroke="${a.color}" stroke-width="1.8" ${a.dash?`stroke-dasharray="${a.dash}"`:""}/>`;
+  levelSvg+=`<rect x="${W-pad.r+2}" y="${yy-9}" width="${pad.r-4}" height="18" rx="3" fill="${a.color}"/>`;
+  levelSvg+=`<text x="${W-pad.r+6}" y="${yy+3}" fill="#ffffff" font-size="9" font-weight="700">${a.name} ${priceText(a.value)}</text>`;
+ });
+ host.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%" role="img" aria-label="${escapeHtml(sig.sym)} 15 minute candlestick chart">
+ <rect width="${W}" height="${H}" fill="#ffffff"/>${grid}${positionOverlay}${sticks}${levelSvg}
+ <text x="${pad.l}" y="${H-5}" fill="#667085" font-size="10" font-weight="700">15M</text>
+ </svg>`;
+}
+function attachChartGestures(){
+ const el=document.getElementById("chart");
+ if(!el||el.dataset.interactive)return;
+ el.dataset.interactive="1";
+ el.addEventListener("pointerdown",e=>{
+  if(e.pointerType==="mouse"&&e.button!==0)return;
+  chartPointerStart={x:e.clientX,end:chartEndIndex};
+  try{el.setPointerCapture(e.pointerId);}catch(_){}
+ });
+ el.addEventListener("pointerup",e=>{
+  if(!chartPointerStart)return;
+  const dx=e.clientX-chartPointerStart.x;
+  if(Math.abs(dx)>12){
+   const shift=Math.round(dx/Math.max(1,el.clientWidth)*chartVisibleCount);
+   chartEndIndex=Math.max(chartVisibleCount,Math.min(chartCandles.length,chartPointerStart.end+shift));
+   renderSignalChart();
+  }
+  chartPointerStart=null;
+ });
+ el.addEventListener("pointercancel",()=>{chartPointerStart=null;});
+ el.addEventListener("wheel",e=>{
+  e.preventDefault();
+  zoomSignalChart(e.deltaY<0?1:-1);
+ },{passive:false});
+}
+async function selectSignal(index){chartTF="15m";document.body.classList.remove("scanner-mode");
+ document.body.classList.add("chart-mode");
+ const s=latestSignals[index];
+ if(!s)return;
+ selectedSignal={...s};
+ chartPositionSide=s.dir;
+ chartViewMode="signal";
+ chartCandles=[];
+ chartVisibleCount=48;
+ chartEndIndex=0;
+ chartRequestId++;
+ document.getElementById("chartTitle").textContent=s.sym+" · "+(s.dir===1?"BUY":"SELL");
+ updateChartPositionUI();
+ document.getElementById("chart").innerHTML='<div class="chart-loading">Loading market candles…</div>';
+ document.getElementById("chartStatus").textContent=`${s.sym} · ${s.score}% confirmation · selected signal only`;
+ document.getElementById("scannerPage").style.display="none";
+ document.getElementById("chartPage").style.display="block";
+ document.getElementById("bottomNav").style.display="none";
+ attachChartGestures();
+ window.scrollTo(0,0);
+ await loadSelectedChart();
+}
+async function loadSelectedChart(){
+ const sig=selectedSignal;
+ if(!sig)return;
+ const request=++chartRequestId;
+ document.getElementById("chartStatus").textContent=`${sig.sym} · 15M SIGNAL CHART · Loading prices…`;
+ try{
+  const candles=await getCandles(sig.sym,"15m",120);
+  if(request!==chartRequestId||selectedSignal!==sig)return;
+  if(!Array.isArray(candles)||candles.length<2)throw new Error("Binance returned too few candles.");
+  chartCandles=candles;
+  chartEndIndex=candles.length;
+  chartVisibleCount=Math.min(48,candles.length);
+  updateChartPositionUI();
+  renderSignalChart();
+ }catch(e){
+  if(request!==chartRequestId)return;
+  document.getElementById("chart").innerHTML=`<div class="chart-error">CHART UNAVAILABLE<br><span>${escapeHtml(e.message)}</span><br><small>Check internet connection and try again.</small></div>`;
+  document.getElementById("chartStatus").textContent="Could not load live chart data.";
+ }
+}
+function showChartPage(index){selectSignal(index);}
+function backToScanner(){
+ document.body.classList.remove("chart-mode");
+ document.body.classList.remove("calculator-mode");
+  document.body.classList.add("scanner-mode");
+  document.body.classList.toggle("scanner-has-signals",latestSignals.length>0);
+ chartRequestId++;
+ document.getElementById("chartPage").style.display="none";
+ document.getElementById("scannerPage").style.display="block";
+ document.getElementById("bottomNav").style.display="grid";
+ document.querySelectorAll(".nav-tab").forEach(b=>b.classList.toggle("active",b.dataset.tab==="scanner"));
+ activeAppTab="scanner";
+ window.scrollTo(0,0);
+}
+
+/* Searchable live Binance Futures market chart */
+let marketSymbolsCache=[];
+let marketChartSymbol="";
+let marketSearchReady=false;
+let marketRefreshTimer=null;
+function initMarketChartTab(){
+ const input=document.getElementById("marketCoinSearch");
+ if(!input||marketSearchReady)return;
+ marketSearchReady=true;
+ input.addEventListener("input",()=>renderMarketCoinMatches(input.value));
+ input.addEventListener("focus",()=>{if(input.value)renderMarketCoinMatches(input.value);});
+ document.getElementById("marketCoinSuggestions").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-market-symbol]");
+  if(btn)selectMarketCoin(btn.dataset.marketSymbol);
+ });
+ if(!marketSymbolsCache.length){
+  input.placeholder="Loading available USDT coins…";
+  getExchangeSymbols().then(list=>{
+   marketSymbolsCache=list;
+   input.placeholder="Type coin name or symbol… e.g. BTC";
+   renderMarketCoinMatches(input.value);
+  }).catch(()=>{input.placeholder="Could not load coin list — check connection";});
+ }
+}
+function setMarketTimeframe(tf){
+ if(!["15m","1h","4h"].includes(tf))return;
+ chartTF=tf;
+ document.querySelectorAll(".market-tf").forEach(b=>b.classList.toggle("active",b.dataset.tf===tf));
+ chartCandles=[];chartEndIndex=0;chartVisibleCount=60;
+ if(marketChartSymbol)selectMarketCoin(marketChartSymbol);
+}
+
+async function refreshMarketChart(){
+ const symbol=marketChartSymbol;
+ if(!symbol||activeAppTab!=="marketchart")return;
+ const req=++chartRequestId;
+ try{
+  const candles=await getCandles(symbol,chartTF,180);
+  if(req!==chartRequestId||marketChartSymbol!==symbol)return;
+  if(!candles||candles.length<2)return;
+  const wasAtLiveEdge=!chartEndIndex||chartEndIndex>=chartCandles.length-1;
+  chartCandles=candles;if(wasAtLiveEdge)chartEndIndex=candles.length;else chartEndIndex=Math.min(chartEndIndex,candles.length);
+  const last=candles[candles.length-1].c;
+  document.getElementById("chartStatus").textContent=`${symbol} · Binance Futures · ${chartTF.toUpperCase()} · ${priceText(last)} · LIVE`;
+  renderSignalChart();
+ }catch(e){/* keep the last successfully rendered chart visible */}
+}
+function renderMarketCoinMatches(query){
+ const box=document.getElementById("marketCoinSuggestions");
+ if(!box)return;
+ const q=String(query||"").trim().toUpperCase();
+ if(!q){box.classList.remove("open");box.innerHTML="";return;}
+ const matches=marketSymbolsCache.filter(sym=>{
+  const base=sym.replace(/USDT$/,"");
+  return base.startsWith(q)||sym.startsWith(q)||base.includes(q);
+ }).slice(0,35);
+ box.innerHTML=matches.length?matches.map(sym=>`<button type="button" class="coin-suggestion" data-market-symbol="${sym}">${sym.replace(/USDT$/,"")} <span style="color:#8994a3">/ USDT PERPETUAL</span></button>`).join(""):'<div class="coin-suggestion-empty">No matching USDT perpetual coin</div>';
+ box.classList.add("open");
+}
+async function selectMarketCoin(symbol){
+ marketChartSymbol=symbol;
+ attachChartGestures();
+ if(marketRefreshTimer)clearInterval(marketRefreshTimer);
+ marketRefreshTimer=setInterval(refreshMarketChart,5000);
+ const input=document.getElementById("marketCoinSearch");
+ const box=document.getElementById("marketCoinSuggestions");
+ input.value=symbol.replace(/USDT$/,"");
+ box.classList.remove("open");box.innerHTML="";
+ chartCandles=[];chartVisibleCount=60;chartEndIndex=0;
+ document.getElementById("chartTitle").textContent=symbol+" · LIVE MARKET";
+ document.getElementById("chartStatus").textContent="Loading live Binance Futures candles…";
+ document.getElementById("chart").innerHTML='<div class="chart-loading">Loading live market chart…</div>';
+ const req=++chartRequestId;
+ try{
+  const candles=await getCandles(symbol,chartTF,180);
+  if(req!==chartRequestId||marketChartSymbol!==symbol)return;
+  if(!candles||candles.length<2)throw new Error("Not enough candle data for this coin.");
+  chartCandles=candles;chartEndIndex=candles.length;chartVisibleCount=Math.min(60,candles.length);
+  const last=candles[candles.length-1].c;
+  document.getElementById("chartTitle").textContent=symbol+" · LIVE MARKET";
+  document.getElementById("chartStatus").textContent=`${symbol} · Binance Futures · ${chartTF.toUpperCase()} · ${priceText(last)} · LIVE`;
+  renderSignalChart();
+ }catch(err){
+  if(req!==chartRequestId)return;
+  document.getElementById("chart").innerHTML=`<div class="chart-error">CHART UNAVAILABLE<br><span>${escapeHtml(err.message)}</span><br><small>Try another coin or check your connection.</small></div>`;
+  document.getElementById("chartStatus").textContent="Live chart data could not be loaded.";
+ }
+}
+
+/* TradingView-style chart gestures: drag to pan, pinch / wheel to zoom. */
+(function attachMarketChartGestures(){
+ const host=document.getElementById("chart");
+ if(!host||host.dataset.gesturesReady==="1")return;
+ host.dataset.gesturesReady="1";
+ const pointers=new Map();
+ let dragStart=null,pinchStart=null,lastWheelAt=0;
+ const clampView=()=>{
+  chartVisibleCount=Math.max(14,Math.min(chartCandles.length,chartVisibleCount));
+  chartEndIndex=Math.max(chartVisibleCount,Math.min(chartCandles.length,chartEndIndex));
+ };
+ host.addEventListener("pointerdown",e=>{
+  if(activeAppTab!=="marketchart"||!chartCandles.length)return;
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  try{host.setPointerCapture(e.pointerId);}catch(_){ }
+  if(pointers.size===1){
+   dragStart={x:e.clientX,end:chartEndIndex,count:chartVisibleCount};
+   pinchStart=null;
+   host.classList.add("chart-dragging");
+  }else if(pointers.size===2){
+   const pts=[...pointers.values()];
+   pinchStart={distance:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y),count:chartVisibleCount,end:chartEndIndex};
+   dragStart=null;
+  }
+ },{passive:true});
+ host.addEventListener("pointermove",e=>{
+  if(!pointers.has(e.pointerId)||!chartCandles.length)return;
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pointers.size>=2&&pinchStart){
+   const pts=[...pointers.values()],distance=Math.max(20,Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y));
+   const ratio=pinchStart.distance/distance;
+   chartVisibleCount=Math.max(14,Math.min(chartCandles.length,Math.round(pinchStart.count*ratio)));
+   chartEndIndex=Math.max(chartVisibleCount,Math.min(chartCandles.length,pinchStart.end));
+   renderSignalChart();
+  }else if(dragStart&&pointers.size===1){
+   const rect=host.getBoundingClientRect();
+   const plotWidth=Math.max(100,rect.width-84);
+   const pxPerBar=plotWidth/Math.max(1,dragStart.count);
+   const shift=Math.round((dragStart.x-e.clientX)/pxPerBar);
+   chartVisibleCount=dragStart.count;
+   chartEndIndex=dragStart.end+shift;
+   clampView();
+   renderSignalChart();
+  }
+ },{passive:true});
+ const finishPointer=e=>{
+  pointers.delete(e.pointerId);
+  if(pointers.size===0){dragStart=null;pinchStart=null;host.classList.remove("chart-dragging");}
+  else if(pointers.size===1){const p=[...pointers.values()][0];dragStart={x:p.x,end:chartEndIndex,count:chartVisibleCount};pinchStart=null;}
+ };
+ host.addEventListener("pointerup",finishPointer,{passive:true});
+ host.addEventListener("pointercancel",finishPointer,{passive:true});
+ host.addEventListener("wheel",e=>{
+  if(activeAppTab!=="marketchart"||!chartCandles.length)return;
+  e.preventDefault();
+  const now=Date.now();if(now-lastWheelAt<35)return;lastWheelAt=now;
+  const old=chartVisibleCount;
+  chartVisibleCount=e.deltaY<0?Math.max(14,Math.round(old*.88)):Math.min(chartCandles.length,Math.round(old*1.14));
+  clampView();renderSignalChart();
+ },{passive:false});
+ host.addEventListener("dblclick",()=>fitSignalChart());
+})();
+
+</script>
+<script>
+window.addEventListener("unhandledrejection",function(e){
+ const status=document.getElementById("scanStatus");
+ if(status)status.textContent="Request failed: "+(e.reason&&e.reason.message?e.reason.message:"Please check your internet connection.");
+});
+</script>
+
+<script>
+(function(){
+ const payload="CjwhRE9DVFlQRSBodG1sPgo8aHRtbCBsYW5nPSJlbiI+CjxoZWFkPgo8bWV0YSBjaGFyc2V0PSJVVEYtOCI+CjxtZXRhIG5hbWU9InZpZXdwb3J0IiBjb250ZW50PSJ3aWR0aD1kZXZpY2Utd2lkdGgsIGluaXRpYWwtc2NhbGU9MSI+Cjx0aXRsZT5CSUcgV0hBTEUgTW9uZXkgTWFuYWdlbWVudDwvdGl0bGU+Cgo8c3R5bGU+Cjpyb290IHsKICAtLWJnOiMwNTA2MDg7CiAgLS1wYW5lbDojMGIwZTEzOwogIC0tZ29sZDojZjJiZDRiOwogIC0tZ3JlZW46IzIwYzk4NzsKICAtLXJlZDojZmY2Njc3OwogIC0tbXV0ZWQ6IzkxYTJiODsKICAtLWxpbmU6IzI1MmIzNDsKfQoKKiB7CiAgYm94LXNpemluZzpib3JkZXItYm94Owp9Cgpib2R5IHsKICBtYXJnaW46MDsKICBtaW4taGVpZ2h0OjEwMHZoOwogIHBhZGRpbmc6MTBweDsKICBiYWNrZ3JvdW5kOiMwNTA2MDg7CiAgY29sb3I6I2Y0ZjdmYjsKICBmb250LWZhbWlseTpBcmlhbCxzYW5zLXNlcmlmOwogIGRpc3BsYXk6ZmxleDsKICBqdXN0aWZ5LWNvbnRlbnQ6Y2VudGVyOwp9CgouYXBwIHsKICB3aWR0aDoxMDAlOwogIG1heC13aWR0aDo0MzBweDsKICBtaW4taGVpZ2h0OmNhbGMoMTAwdmggLSAyMHB4KTsKICBkaXNwbGF5OmZsZXg7CiAgZmxleC1kaXJlY3Rpb246Y29sdW1uOwogIGdhcDoxMHB4Owp9CgpoZWFkZXIgewogIHRleHQtYWxpZ246Y2VudGVyOwogIHBhZGRpbmc6NXB4Owp9CgouYnJhbmQgewogIGZvbnQtc2l6ZToyNXB4OwogIGZvbnQtd2VpZ2h0OjkwMDsKICBsZXR0ZXItc3BhY2luZzoycHg7Cn0KCi5zdWIgewogIGZvbnQtc2l6ZToxMHB4OwogIGNvbG9yOnZhcigtLW11dGVkKTsKICBsZXR0ZXItc3BhY2luZzoycHg7CiAgbWFyZ2luLXRvcDo0cHg7Cn0KCi5wYWdlIHsKICBkaXNwbGF5Om5vbmU7CiAgZmxleDoxOwogIGZsZXgtZGlyZWN0aW9uOmNvbHVtbjsKICBnYXA6MTBweDsKfQoKLnBhZ2UuYWN0aXZlIHsKICBkaXNwbGF5OmZsZXg7Cn0KCi5wYW5lbCB7CiAgYmFja2dyb3VuZDojMGIwZTEzOwogIGJvcmRlcjoxcHggc29saWQgdmFyKC0tbGluZSk7CiAgYm9yZGVyLXJhZGl1czoxNXB4OwogIHBhZGRpbmc6MTRweDsKfQoKLmxhYmVsIHsKICBmb250LXNpemU6MTFweDsKICBjb2xvcjp2YXIoLS1tdXRlZCk7CiAgZm9udC13ZWlnaHQ6NzAwOwogIGxldHRlci1zcGFjaW5nOjEuMXB4OwogIHRleHQtdHJhbnNmb3JtOnVwcGVyY2FzZTsKfQoKLmlucHV0cm93LC5zdGFrZS1yb3cgewogIGRpc3BsYXk6ZmxleDsKICBhbGlnbi1pdGVtczpjZW50ZXI7CiAgZ2FwOjhweDsKICBtYXJnaW4tdG9wOjlweDsKfQoKLmN1cnJlbmN5IHsKICBmb250LXNpemU6MjJweDsKICBjb2xvcjp2YXIoLS1nb2xkKTsKICBmb250LXdlaWdodDpib2xkOwp9CgppbnB1dCB7CiAgd2lkdGg6MTAwJTsKICBtaW4td2lkdGg6MDsKICBiYWNrZ3JvdW5kOnRyYW5zcGFyZW50OwogIGJvcmRlcjowOwogIG91dGxpbmU6MDsKICBjb2xvcjp3aGl0ZTsKICBmb250LXNpemU6MjdweDsKICBmb250LXdlaWdodDo3MDA7Cn0KCi5yZXN1bHRib3ggewogIHRleHQtYWxpZ246Y2VudGVyOwogIHBhZGRpbmc6MjNweCAxNHB4Owp9CgoucmVzdWx0Ym94IC5sYWJlbCB7CiAgbWFyZ2luLWJvdHRvbToxMnB4Owp9CgouYmlnIHsKICBmb250LXNpemU6MzhweDsKICBmb250LXdlaWdodDo4MDA7CiAgY29sb3I6dmFyKC0tZ29sZCk7Cn0KCmJ1dHRvbiB7CiAgYm9yZGVyOjA7CiAgYm9yZGVyLXJhZGl1czoxMnB4OwogIHBhZGRpbmc6MTRweDsKICBmb250LXNpemU6MTRweDsKICBmb250LXdlaWdodDo4MDA7CiAgY3Vyc29yOnBvaW50ZXI7Cn0KCi5wcmltYXJ5IHsKICBiYWNrZ3JvdW5kOmxpbmVhci1ncmFkaWVudCgxMDBkZWcsI2U3YTkyZCwjZmZkMzZkKTsKICBjb2xvcjojMTUyMDMzOwogIHdpZHRoOjEwMCU7CiAgbWFyZ2luLXRvcDphdXRvOwp9Cgouc2Vjb25kYXJ5IHsKICBiYWNrZ3JvdW5kOiMxNTFiMjQ7CiAgY29sb3I6d2hpdGU7Cn0KCi5zdGFrZS1yb3cgaW5wdXQgewogIGZvbnQtc2l6ZToyNHB4Owp9CgoubmV4dCB7CiAgdGV4dC1hbGlnbjpjZW50ZXI7CiAgYm9yZGVyLWNvbG9yOiM4MTY1MmQ7Cn0KCi5uZXh0IC52IHsKICBmb250LXNpemU6MzRweDsKICBmb250LXdlaWdodDo4MDA7CiAgY29sb3I6dmFyKC0tZ29sZCk7CiAgbWFyZ2luOjhweCAwOwp9CgoucnIgewogIGZvbnQtc2l6ZToxMHB4OwogIGNvbG9yOnZhcigtLW11dGVkKTsKICBsZXR0ZXItc3BhY2luZzoxLjRweDsKfQoKLm1ldHJpY3MsLmFjdGlvbnMgewogIGRpc3BsYXk6Z3JpZDsKICBncmlkLXRlbXBsYXRlLWNvbHVtbnM6MWZyIDFmcjsKICBnYXA6OXB4Owp9CgoubWV0cmljIC52IHsKICBmb250LXNpemU6MjFweDsKICBmb250LXdlaWdodDo4MDA7CiAgbWFyZ2luLXRvcDo4cHg7Cn0KCi5nb2xkIHsKICBjb2xvcjp2YXIoLS1nb2xkKTsKfQoKLndpbiB7CiAgYmFja2dyb3VuZDojMGQ3MDRmOwogIGNvbG9yOndoaXRlOwp9CgoubG9zcyB7CiAgYmFja2dyb3VuZDojOGIzMDQwOwogIGNvbG9yOndoaXRlOwp9CgoucmVzdWx0IHsKICBkaXNwbGF5OmZsZXg7CiAganVzdGlmeS1jb250ZW50OnNwYWNlLWJldHdlZW47CiAgYWxpZ24taXRlbXM6Y2VudGVyOwogIG1hcmdpbi10b3A6OHB4Owp9CgouYW1vdW50IHsKICBmb250LXNpemU6MjZweDsKICBmb250LXdlaWdodDo4MDA7Cn0KCi5zdGF0dXMgewogIGZvbnQtc2l6ZToxMHB4OwogIGZvbnQtd2VpZ2h0OjgwMDsKICBsZXR0ZXItc3BhY2luZzoxcHg7CiAgY29sb3I6dmFyKC0tbXV0ZWQpOwp9CgouaGlzdG9yeSB7CiAgZmxleDoxOwogIG1pbi1oZWlnaHQ6ODVweDsKfQoKLmhpc3RvcnktaGVhZCB7CiAgZGlzcGxheTpmbGV4OwogIGp1c3RpZnktY29udGVudDpzcGFjZS1iZXR3ZWVuOwp9CgouaGlzdG9yeS1saXN0IHsKICBtYXJnaW4tdG9wOjhweDsKICBtYXgtaGVpZ2h0OjEyNXB4OwogIG92ZXJmbG93OmF1dG87Cn0KCi50cmFkZSB7CiAgZGlzcGxheTpncmlkOwogIGdyaWQtdGVtcGxhdGUtY29sdW1uczozNXB4IDFmciAxZnIgMWZyOwogIGdhcDo1cHg7CiAgcGFkZGluZzo4cHggMnB4OwogIGJvcmRlci1ib3R0b206MXB4IHNvbGlkIHZhcigtLWxpbmUpOwogIGZvbnQtc2l6ZToxMnB4Owp9CgoudHJhZGUgc3BhbjpsYXN0LWNoaWxkIHsKICB0ZXh0LWFsaWduOnJpZ2h0OwogIGZvbnQtd2VpZ2h0OmJvbGQ7Cn0KCi53aW4tdCB7CiAgY29sb3I6dmFyKC0tZ3JlZW4pOwp9CgoubG9zcy10IHsKICBjb2xvcjp2YXIoLS1yZWQpOwp9CgoubXV0ZWQgewogIGNvbG9yOnZhcigtLW11dGVkKTsKICBmb250LXNpemU6MTJweDsKfQoKLmZvb3RlciB7CiAgZGlzcGxheTpmbGV4OwogIGp1c3RpZnktY29udGVudDpzcGFjZS1iZXR3ZWVuOwogIGFsaWduLWl0ZW1zOmNlbnRlcjsKICBnYXA6OHB4Owp9Cgoubm90ZSB7CiAgZm9udC1zaXplOjlweDsKICBsaW5lLWhlaWdodDoxLjQ7CiAgY29sb3I6dmFyKC0tbXV0ZWQpOwogIG1heC13aWR0aDo3MCU7Cn0KCi5zbWFsbGJ0biB7CiAgcGFkZGluZzo5cHggMTFweDsKICBiYWNrZ3JvdW5kOiMxNTFiMjQ7CiAgY29sb3I6I2RjZTVmMDsKICBmb250LXNpemU6MTBweDsKfQoKLm5hdnJvdyB7CiAgZGlzcGxheTpncmlkOwogIGdyaWQtdGVtcGxhdGUtY29sdW1uczo5MHB4IDFmcjsKICBnYXA6OXB4OwogIG1hcmdpbi10b3A6YXV0bzsKfQoKLm5hdnJvdyAucHJpbWFyeSB7CiAgbWFyZ2luOjA7Cn0KCi8qIFRIUkVFIERPVCBCVVRUT04gT04gQk9USCBQQUdFUyAqLwoKLnBhZ2UxLXRvcCB7CiAgZGlzcGxheTpmbGV4OwogIGp1c3RpZnktY29udGVudDpmbGV4LWVuZDsKICBhbGlnbi1pdGVtczpjZW50ZXI7CiAgbWluLWhlaWdodDozNHB4Owp9CgoubWVudS1idXR0b24gewogIHdpZHRoOjM4cHg7CiAgaGVpZ2h0OjM0cHg7CiAgcGFkZGluZzowOwogIGJhY2tncm91bmQ6IzE1MWIyNDsKICBjb2xvcjojZjJiZDRiOwogIGZvbnQtc2l6ZToyNXB4OwogIGxpbmUtaGVpZ2h0OjE7CiAgYm9yZGVyOjFweCBzb2xpZCAjNDA1MzZiOwogIGJvcmRlci1yYWRpdXM6OXB4Owp9CgovKiBGVUxMIFNDUkVFTiBUUkFERSBERVRBSUxTIFZJRVcgKi8KCi5kZXRhaWxzLW92ZXJsYXkgewogIGRpc3BsYXk6bm9uZTsKICBwb3NpdGlvbjpmaXhlZDsKICBpbnNldDowOwogIHotaW5kZXg6MTAwMDsKICBiYWNrZ3JvdW5kOnJnYmEoMyw5LDE3LC45OCk7CiAgYWxpZ24taXRlbXM6Y2VudGVyOwogIGp1c3RpZnktY29udGVudDpjZW50ZXI7CiAgcGFkZGluZzoxOHB4Owp9CgouZGV0YWlscy1vdmVybGF5LnNob3cgewogIGRpc3BsYXk6ZmxleDsKfQoKLmRldGFpbHMtdmlldyB7CiAgd2lkdGg6MTAwJTsKICBtYXgtd2lkdGg6NDMwcHg7CiAgYmFja2dyb3VuZDojMGIwZTEzOwogIGJvcmRlcjoxcHggc29saWQgIzQwNTM2YjsKICBib3JkZXItcmFkaXVzOjE2cHg7CiAgcGFkZGluZzoxOHB4OwogIGJveC1zaGFkb3c6MCAxOHB4IDYwcHggcmdiYSgwLDAsMCwuNSk7Cn0KCi5kZXRhaWxzLXZpZXctdG9wIHsKICBkaXNwbGF5OmZsZXg7CiAgYWxpZ24taXRlbXM6Y2VudGVyOwogIGp1c3RpZnktY29udGVudDpzcGFjZS1iZXR3ZWVuOwogIGdhcDoxMnB4OwogIG1hcmdpbi1ib3R0b206OHB4Owp9CgouZGV0YWlscy10aXRsZSB7CiAgY29sb3I6dmFyKC0tZ29sZCk7CiAgZm9udC1zaXplOjE1cHg7CiAgZm9udC13ZWlnaHQ6OTAwOwogIGxldHRlci1zcGFjaW5nOjEuNXB4Owp9CgouZGV0YWlscy1jbG9zZSB7CiAgd2lkdGg6MzZweDsKICBoZWlnaHQ6MzZweDsKICBwYWRkaW5nOjA7CiAgYmFja2dyb3VuZDojMTUxYjI0OwogIGNvbG9yOndoaXRlOwogIGJvcmRlcjoxcHggc29saWQgIzQwNTM2YjsKICBib3JkZXItcmFkaXVzOjlweDsKICBmb250LXNpemU6MThweDsKfQoKLmRldGFpbC1yb3cgewogIGRpc3BsYXk6ZmxleDsKICBqdXN0aWZ5LWNvbnRlbnQ6c3BhY2UtYmV0d2VlbjsKICBhbGlnbi1pdGVtczpjZW50ZXI7CiAgZ2FwOjEwcHg7CiAgcGFkZGluZzoxNnB4IDA7CiAgYm9yZGVyLWJvdHRvbToxcHggc29saWQgdmFyKC0tbGluZSk7Cn0KCi5kZXRhaWwtcm93Omxhc3QtY2hpbGQgewogIGJvcmRlci1ib3R0b206MDsKfQoKLmRldGFpbC1uYW1lIHsKICBmb250LXNpemU6MTJweDsKICBmb250LXdlaWdodDo5MDA7CiAgbGV0dGVyLXNwYWNpbmc6MXB4Owp9CgouZGV0YWlsLXZhbHVlIHsKICBmb250LXNpemU6MTJweDsKICBmb250LXdlaWdodDo4MDA7CiAgdGV4dC1hbGlnbjpyaWdodDsKfQoKLmRldGFpbC13aW4gewogIGNvbG9yOnZhcigtLWdyZWVuKTsKfQoKLmRldGFpbC1sb3NzIHsKICBjb2xvcjp2YXIoLS1yZWQpOwp9CgouZGV0YWlsLWdvbGQgewogIGNvbG9yOnZhcigtLWdvbGQpOwp9CgovKiBSSVNLIDogUkVXQVJEIFNXSVRDSEVSIElOU0lERSBUUkFERSBERVRBSUxTICovCi5yci1zd2l0Y2hlciB7CiAgZGlzcGxheTpncmlkOwogIGdyaWQtdGVtcGxhdGUtY29sdW1uczpyZXBlYXQoNCwxZnIpOwogIGdhcDo2cHg7CiAgbWFyZ2luOjE0cHggMCA4cHg7Cn0KLnJyLW9wdGlvbiB7CiAgcGFkZGluZzoxMHB4IDNweDsKICBib3JkZXI6MXB4IHNvbGlkICM0MDUzNmI7CiAgYm9yZGVyLXJhZGl1czo5cHg7CiAgYmFja2dyb3VuZDojMTUxYjI0OwogIGNvbG9yOiNkY2U1ZjA7CiAgZm9udC1zaXplOjEycHg7CiAgZm9udC13ZWlnaHQ6OTAwOwp9Ci5yci1vcHRpb24uYWN0aXZlIHsKICBiYWNrZ3JvdW5kOmxpbmVhci1ncmFkaWVudCgxMDBkZWcsI2U3YTkyZCwjZmZkMzZkKTsKICBjb2xvcjojMTUyMDMzOwogIGJvcmRlci1jb2xvcjojZmZkMzZkOwp9Ci5yci1zd2l0Y2gtbGFiZWwgewogIHRleHQtYWxpZ246Y2VudGVyOwogIGNvbG9yOnZhcigtLW11dGVkKTsKICBmb250LXNpemU6MTBweDsKICBmb250LXdlaWdodDo4MDA7CiAgbGV0dGVyLXNwYWNpbmc6MXB4OwogIG1hcmdpbi10b3A6MTJweDsKfQoKQG1lZGlhKG1heC1oZWlnaHQ6NzIwcHgpIHsKICBib2R5IHsKICAgIHBhZGRpbmc6NnB4OwogIH0KCiAgLmFwcCB7CiAgICBtaW4taGVpZ2h0OmNhbGMoMTAwdmggLSAxMnB4KTsKICAgIGdhcDo2cHg7CiAgfQoKICAucGFnZSB7CiAgICBnYXA6NnB4OwogIH0KCiAgLnBhbmVsIHsKICAgIHBhZGRpbmc6MTBweDsKICB9CgogIC5yZXN1bHRib3ggewogICAgcGFkZGluZzoxNHB4OwogIH0KCiAgLmJpZyB7CiAgICBmb250LXNpemU6MzJweDsKICB9CgogIC5oaXN0b3J5LWxpc3QgewogICAgbWF4LWhlaWdodDo4MHB4OwogIH0KfQoKCi8qIE1PQklMRTogRklUIEJPVEggUEFHRVMgSU5TSURFIFRIRSBQSE9ORSBWSUVXUE9SVCAqLwpAbWVkaWEgKG1heC13aWR0aDo0ODBweCkgewogIGh0bWwsIGJvZHkgewogICAgd2lkdGg6MTAwJTsKICAgIGhlaWdodDoxMDAlOwogICAgbWluLWhlaWdodDowOwogICAgb3ZlcmZsb3c6aGlkZGVuOwogIH0KCiAgYm9keSB7CiAgICBwYWRkaW5nOjVweDsKICB9CgogIC5hcHAgewogICAgaGVpZ2h0OmNhbGMoMTAwZHZoIC0gMTBweCk7CiAgICBtaW4taGVpZ2h0OjA7CiAgICBtYXgtaGVpZ2h0OmNhbGMoMTAwZHZoIC0gMTBweCk7CiAgICBnYXA6NXB4OwogIH0KCiAgaGVhZGVyIHsKICAgIGZsZXg6MCAwIGF1dG87CiAgICBwYWRkaW5nOjJweCA0cHg7CiAgfQoKICAuYnJhbmQgewogICAgZm9udC1zaXplOjIxcHg7CiAgICBsaW5lLWhlaWdodDoxLjE7CiAgfQoKICAuc3ViIHsKICAgIGZvbnQtc2l6ZTo4cHg7CiAgICBtYXJnaW4tdG9wOjJweDsKICB9CgogIC5wYWdlIHsKICAgIG1pbi1oZWlnaHQ6MDsKICAgIGdhcDo2cHg7CiAgfQoKICAucGFnZTEtdG9wIHsKICAgIG1pbi1oZWlnaHQ6MjhweDsKICAgIGZsZXg6MCAwIDI4cHg7CiAgfQoKICAubWVudS1idXR0b24gewogICAgd2lkdGg6MzRweDsKICAgIGhlaWdodDozMHB4OwogIH0KCiAgLnBhbmVsIHsKICAgIHBhZGRpbmc6OXB4IDExcHg7CiAgICBib3JkZXItcmFkaXVzOjEycHg7CiAgfQoKICAubGFiZWwgewogICAgZm9udC1zaXplOjlweDsKICAgIGxldHRlci1zcGFjaW5nOi44cHg7CiAgfQoKICAuaW5wdXRyb3csIC5zdGFrZS1yb3cgewogICAgbWFyZ2luLXRvcDo1cHg7CiAgfQoKICBpbnB1dCB7CiAgICBmb250LXNpemU6MjNweDsKICB9CgogIC5zdGFrZS1yb3cgaW5wdXQgewogICAgZm9udC1zaXplOjIxcHg7CiAgfQoKICAucmVzdWx0Ym94IHsKICAgIHBhZGRpbmc6MTNweCAxMHB4OwogIH0KCiAgLnJlc3VsdGJveCAubGFiZWwgewogICAgbWFyZ2luLWJvdHRvbTo3cHg7CiAgfQoKICAuYmlnIHsKICAgIGZvbnQtc2l6ZTozMHB4OwogIH0KCiAgYnV0dG9uIHsKICAgIHBhZGRpbmc6MTBweDsKICAgIGZvbnQtc2l6ZToxMnB4OwogIH0KCiAgLnByaW1hcnkgewogICAgbWFyZ2luLXRvcDphdXRvOwogICAgZmxleDowIDAgYXV0bzsKICB9CgogIC5uZXh0IC52IHsKICAgIGZvbnQtc2l6ZToyOHB4OwogICAgbWFyZ2luOjRweCAwOwogIH0KCiAgLnJyIHsKICAgIGZvbnQtc2l6ZTo5cHg7CiAgfQoKICAubWV0cmljcywgLmFjdGlvbnMgewogICAgZ2FwOjZweDsKICAgIGZsZXg6MCAwIGF1dG87CiAgfQoKICAubWV0cmljIC52IHsKICAgIGZvbnQtc2l6ZToxOHB4OwogICAgbWFyZ2luLXRvcDo1cHg7CiAgfQoKICAuYW1vdW50IHsKICAgIGZvbnQtc2l6ZToyMnB4OwogIH0KCiAgLnN0YXR1cyB7CiAgICBmb250LXNpemU6OXB4OwogIH0KCiAgLmhpc3RvcnkgewogICAgZmxleDoxIDEgMDsKICAgIG1pbi1oZWlnaHQ6NjVweDsKICAgIHBhZGRpbmc6OHB4IDEwcHg7CiAgfQoKICAuaGlzdG9yeS1saXN0IHsKICAgIG1heC1oZWlnaHQ6bm9uZTsKICAgIG92ZXJmbG93OmhpZGRlbjsKICAgIG1hcmdpbi10b3A6NHB4OwogIH0KCiAgLnRyYWRlIHsKICAgIHBhZGRpbmc6NXB4IDFweDsKICAgIGZvbnQtc2l6ZToxMHB4OwogICAgZ2FwOjNweDsKICB9CgogIC5mb290ZXIgewogICAgZmxleDowIDAgYXV0bzsKICAgIGdhcDo1cHg7CiAgfQoKICAubm90ZSB7CiAgICBmb250LXNpemU6OHB4OwogICAgbWF4LXdpZHRoOjcyJTsKICB9CgogIC5zbWFsbGJ0biB7CiAgICBwYWRkaW5nOjdweCA4cHg7CiAgICBmb250LXNpemU6OXB4OwogIH0KCiAgLm5hdnJvdyB7CiAgICBmbGV4OjAgMCBhdXRvOwogICAgZ3JpZC10ZW1wbGF0ZS1jb2x1bW5zOjc4cHggMWZyOwogICAgZ2FwOjZweDsKICAgIG1hcmdpbi10b3A6MDsKICB9CgogIC5uYXZyb3cgYnV0dG9uIHsKICAgIHBhZGRpbmc6MTBweCA2cHg7CiAgICBmb250LXNpemU6MTFweDsKICB9Cn0KCi8qIFNob3J0IHBob25lczogdGlnaHRlbiBzcGFjaW5nIGEgbGl0dGxlIGZ1cnRoZXIgd2l0aG91dCBoaWRpbmcgY29udHJvbHMuICovCkBtZWRpYSAobWF4LXdpZHRoOjQ4MHB4KSBhbmQgKG1heC1oZWlnaHQ6NzQwcHgpIHsKICBib2R5IHsgcGFkZGluZzozcHg7IH0KICAuYXBwIHsKICAgIGhlaWdodDpjYWxjKDEwMGR2aCAtIDZweCk7CiAgICBtYXgtaGVpZ2h0OmNhbGMoMTAwZHZoIC0gNnB4KTsKICAgIGdhcDozcHg7CiAgfQogIC5wYWdlIHsgZ2FwOjRweDsgfQogIC5wYW5lbCB7IHBhZGRpbmc6N3B4IDlweDsgfQogIC5uZXh0IC52IHsgZm9udC1zaXplOjI1cHg7IG1hcmdpbjoycHggMDsgfQogIC5oaXN0b3J5IHsgbWluLWhlaWdodDo1NXB4OyB9CiAgLmhpc3RvcnktbGlzdCB7IG1hcmdpbi10b3A6MnB4OyB9CiAgLnRyYWRlIHsgcGFkZGluZzozcHggMXB4OyB9Cn0KCgovKiBCSUcgV0hBTEUgVUxUUkEgUFJPIGNhbGN1bGF0b3IgdmlzdWFsIHN5c3RlbSAqLwo6cm9vdHstLWJnOiMwNTBiMTM7LS1wYW5lbDojMGMxOTI2Oy0tZ29sZDojZTliZDYyOy0tZ3JlZW46IzIwZDk5YTstLXJlZDojZmY2NDc4Oy0tbXV0ZWQ6IzkxYTliYTstLWxpbmU6IzI5NDI1NDstLWN5YW46IzQ1ZDdmNH0KaHRtbHtiYWNrZ3JvdW5kOiMwNTBiMTN9CmJvZHl7CiBiYWNrZ3JvdW5kOnJhZGlhbC1ncmFkaWVudChlbGxpcHNlIGF0IDUwJSAtMTglLHJnYmEoMjUsMTExLDEzOSwuMjUpLHRyYW5zcGFyZW50IDQ2JSksbGluZWFyLWdyYWRpZW50KDE4MGRlZywjMDcxMTFjLCMwNTA5MTAgNzIlKTsKIGNvbG9yOiNlZGY3ZmI7Zm9udC1mYW1pbHk6SW50ZXIsQXJpYWwsc2Fucy1zZXJpZjsKfQouYXBwe21heC13aWR0aDo0NjBweDtnYXA6MTFweH0KaGVhZGVyewogZGlzcGxheTpmbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtqdXN0aWZ5LWNvbnRlbnQ6Y2VudGVyO3RleHQtYWxpZ246bGVmdDtwYWRkaW5nOjZweCA0cHggOXB4OwogYm9yZGVyLWJvdHRvbToxcHggc29saWQgcmdiYSg2OSwyMTUsMjQ0LC4yKTsKfQouY2FsYy1icmFuZC1yb3d7ZGlzcGxheTpmbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtnYXA6MTJweDt3aWR0aDoxMDAlO2p1c3RpZnktY29udGVudDpjZW50ZXJ9Ci5jYWxjLWJyYW5kLWljb257CiB3aWR0aDo0OXB4O2hlaWdodDo0OXB4O2ZsZXg6MCAwIDQ5cHg7ZGlzcGxheTpncmlkO3BsYWNlLWl0ZW1zOmNlbnRlcjsKIGJvcmRlci1yYWRpdXM6MTVweDtjb2xvcjojMDcxMzFkOwogYmFja2dyb3VuZDpsaW5lYXItZ3JhZGllbnQoMTQ1ZGVnLCNmMWQ1OGQsI2I0N2QyZCk7CiBib3JkZXI6MXB4IHNvbGlkIHJnYmEoMjU1LDIzOSwxOTAsLjc1KTsKIGJveC1zaGFkb3c6MCAwIDAgNHB4IHJnYmEoNjksMjE1LDI0NCwuMDcpLDAgOHB4IDIycHggcmdiYSgwLDAsMCwuNCk7Cn0KLmNhbGMtYnJhbmQtaWNvbiBzdmd7d2lkdGg6MzhweDtoZWlnaHQ6MzhweH0KLmNhbGMtYnJhbmQtY29weXttaW4td2lkdGg6MH0KLmJyYW5ke2ZvbnQtc2l6ZTpjbGFtcCgxOHB4LDV2dywyNHB4KTtsZXR0ZXItc3BhY2luZzoxLjVweDtjb2xvcjojZjRmOWZjO2xpbmUtaGVpZ2h0OjEuMX0KLmJyYW5kIHNwYW57Y29sb3I6IzQ1ZDdmNH0KLnN1Yntmb250LXNpemU6OXB4O2NvbG9yOiM5MWE5YmE7bGV0dGVyLXNwYWNpbmc6MnB4O21hcmdpbi10b3A6NXB4O2ZvbnQtd2VpZ2h0OjgwMH0KLnBhbmVsewogYmFja2dyb3VuZDpsaW5lYXItZ3JhZGllbnQoMTQ1ZGVnLHJnYmEoMTcsMzQsNDksLjk4KSxyZ2JhKDgsMTcsMjcsLjk4KSk7CiBib3JkZXI6MXB4IHNvbGlkIHJnYmEoOTEsMTQzLDE3MSwuMjUpO2JvcmRlci1yYWRpdXM6MTVweDsKIGJveC1zaGFkb3c6MCAxMHB4IDI2cHggcmdiYSgwLDAsMCwuMjQpLGluc2V0IDAgMXB4IDAgcmdiYSgyNTUsMjU1LDI1NSwuMDI1KTsKfQoubGFiZWx7Y29sb3I6I2E4YzJkMDtsZXR0ZXItc3BhY2luZzoxLjE1cHh9Ci5pbnB1dHJvdywuc3Rha2Utcm93ewogcGFkZGluZzo1cHggMTBweDtiYWNrZ3JvdW5kOiMwNzEzMWY7Ym9yZGVyOjFweCBzb2xpZCAjMmM0YjYwO2JvcmRlci1yYWRpdXM6MTFweDsKfQouY3VycmVuY3l7Y29sb3I6I2U5YmQ2Mn0KaW5wdXR7Y29sb3I6I2Y1ZmJmZjtmb250LWZhbWlseTpJbnRlcixBcmlhbCxzYW5zLXNlcmlmfQoucmVzdWx0Ym94e2JvcmRlci1jb2xvcjpyZ2JhKDIzMywxODksOTgsLjQpO2JhY2tncm91bmQ6bGluZWFyLWdyYWRpZW50KDE0NWRlZyxyZ2JhKDEwNCw3NiwyOSwuMjQpLCMwYjE3MjMgNzYlKX0KLnJlc3VsdGJveCAuYmlne2NvbG9yOiNmNWQyN2Y7dGV4dC1zaGFkb3c6MCAwIDE4cHggcmdiYSgyMzMsMTg5LDk4LC4xMil9Ci5uZXh0e2JvcmRlcjoxcHggc29saWQgcmdiYSg2OSwyMTUsMjQ0LC4zOCk7YmFja2dyb3VuZDpsaW5lYXItZ3JhZGllbnQoMTQ1ZGVnLHJnYmEoMjEsODQsMTAyLC4yOCksIzBiMTcyMyA3NiUpfQoubmV4dCAudntjb2xvcjojNzllOWZmO3RleHQtc2hhZG93OjAgMCAxOHB4IHJnYmEoNjksMjE1LDI0NCwuMTUpfQoucnJ7Y29sb3I6IzlkYjhjOH0KLm1ldHJpY3ttaW4td2lkdGg6MH0KLm1ldHJpYzpmaXJzdC1jaGlsZHtib3JkZXItY29sb3I6cmdiYSgyNTUsMTAwLDEyMCwuMzIpfQoubWV0cmljOmxhc3QtY2hpbGR7Ym9yZGVyLWNvbG9yOnJnYmEoMzIsMjE3LDE1NCwuMzQpfQoubWV0cmljOmZpcnN0LWNoaWxkIC52e2NvbG9yOiNmZjg3OTd9Ci5tZXRyaWM6bGFzdC1jaGlsZCAudntjb2xvcjojNWRmMGI5fQoud2lue2JhY2tncm91bmQ6bGluZWFyLWdyYWRpZW50KDExMGRlZywjMjBjOTg3LCM1ZGYwYjkpO2NvbG9yOiMwNDEzMGU7Ym9yZGVyOjFweCBzb2xpZCAjN2FmNWM3O2JveC1zaGFkb3c6MCA2cHggMThweCByZ2JhKDMyLDIxNywxNTQsLjE1KX0KLmxvc3N7YmFja2dyb3VuZDpsaW5lYXItZ3JhZGllbnQoMTEwZGVnLCNkODNlNTksI2ZmNjQ3OCk7Y29sb3I6I2ZmZjtib3JkZXI6MXB4IHNvbGlkICNmZjkxYTA7Ym94LXNoYWRvdzowIDZweCAxOHB4IHJnYmEoMjU1LDEwMCwxMjAsLjEzKX0KLnJlc3VsdCAuYW1vdW50e2NvbG9yOiNmNGY5ZmN9Ci5zdGF0dXN7cGFkZGluZzo2cHggOHB4O2JvcmRlci1yYWRpdXM6OHB4O2JhY2tncm91bmQ6cmdiYSg2OSwyMTUsMjQ0LC4wOCk7Y29sb3I6I2E4ZWRmYX0KLmhpc3Rvcnl7Ym9yZGVyLWNvbG9yOnJnYmEoNjksMjE1LDI0NCwuMil9Ci50cmFkZXtib3JkZXItYm90dG9tLWNvbG9yOiMyMzNiNGN9Ci5wcmltYXJ5e2JhY2tncm91bmQ6bGluZWFyLWdyYWRpZW50KDExMGRlZywjNTVkZWY0LCMxYTlmYzIpO2NvbG9yOiMwNDEzMWI7Ym9yZGVyOjFweCBzb2xpZCAjOWJlZWZmO2JveC1zaGFkb3c6MCA3cHggMThweCByZ2JhKDI2LDE1OSwxOTQsLjE4KX0KLnNlY29uZGFyeSwuc21hbGxidG4sLm1lbnUtYnV0dG9uLC5kZXRhaWxzLWNsb3NlLC5yci1vcHRpb257YmFja2dyb3VuZDpsaW5lYXItZ3JhZGllbnQoMTQ1ZGVnLCMxNzJiM2MsIzBkMTkyNik7Y29sb3I6I2RjZWVmNTtib3JkZXI6MXB4IHNvbGlkICMzODU2NmF9Ci5tZW51LWJ1dHRvbntjb2xvcjojZTliZDYyfQouZGV0YWlscy1vdmVybGF5e2JhY2tncm91bmQ6cmdiYSgyLDgsMTQsLjk0KTtiYWNrZHJvcC1maWx0ZXI6Ymx1cigxMHB4KX0KLmRldGFpbHMtdmlld3tiYWNrZ3JvdW5kOmxpbmVhci1ncmFkaWVudCgxNDVkZWcsIzEwMjMzNSwjMDcxMTFiKTtib3JkZXI6MXB4IHNvbGlkIHJnYmEoMjMzLDE4OSw5OCwuNTUpO2JveC1zaGFkb3c6MCAyMHB4IDY1cHggcmdiYSgwLDAsMCwuNjUpfQouZGV0YWlscy10aXRsZXtjb2xvcjojZjVkMjdmfQoucnItb3B0aW9uLmFjdGl2ZXtiYWNrZ3JvdW5kOmxpbmVhci1ncmFkaWVudCgxMTBkZWcsI2U5YmQ2MiwjZmZlM2EwKTtjb2xvcjojMTAxODIwO2JvcmRlci1jb2xvcjojZmZlM2EwfQouZGV0YWlsLXJvd3tib3JkZXItYm90dG9tLWNvbG9yOiMyOTQyNTR9Ci5kZXRhaWwtd2lue2NvbG9yOiM1ZGYwYjl9LmRldGFpbC1sb3Nze2NvbG9yOiNmZjg3OTd9LmRldGFpbC1nb2xke2NvbG9yOiNmNWQyN2Z9Ci5mb290ZXIgLm5vdGV7Y29sb3I6IzgwOWJhZH0KQG1lZGlhKG1heC13aWR0aDo0ODBweCl7CiBoZWFkZXJ7cGFkZGluZzoycHggM3B4IDdweH0KIC5jYWxjLWJyYW5kLWljb257d2lkdGg6NDNweDtoZWlnaHQ6NDNweDtmbGV4LWJhc2lzOjQzcHh9CiAuY2FsYy1icmFuZC1pY29uIHN2Z3t3aWR0aDozNHB4O2hlaWdodDozNHB4fQogLmJyYW5ke2ZvbnQtc2l6ZToxOXB4fQogLnN1Yntmb250LXNpemU6OHB4fQogLnBhbmVse2JvcmRlci1yYWRpdXM6MTNweH0KfQoKPC9zdHlsZT4KPC9oZWFkPgoKPGJvZHk+CgoKPG1haW4gY2xhc3M9ImFwcCIgaWQ9Im1haW5BcHAiPgoKPGhlYWRlcj4KICA8ZGl2IGNsYXNzPSJjYWxjLWJyYW5kLXJvdyI+CiAgICA8ZGl2IGNsYXNzPSJjYWxjLWJyYW5kLWljb24iIGFyaWEtaGlkZGVuPSJ0cnVlIj4KICAgICAgPHN2ZyB2aWV3Qm94PSIwIDAgNjQgNjQiPgogICAgICAgPHBhdGggZD0iTTMyIDMgNTYgMTYuNXYzMUwzMiA2MSA4IDQ3LjV2LTMxTDMyIDNaIiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICAgICAgIDxwYXRoIGQ9Ik0xNyA0MlYyMmg4LjVjNS44IDAgOC40IDYuNSAzLjUgMTAgNS45IDIuOSAzLjggMTAtMy4yIDEwSDE3Wm0xOCAwVjIyaDcuNWM3LjQgMCA4LjYgOC43IDIuNyAxMC4yIDYuNCAxLjkgNC44IDkuOC0yLjUgOS44SDM1WiIgZmlsbD0iY3VycmVudENvbG9yIi8+CiAgICAgICA8cGF0aCBkPSJtMTQgNDkgMTAtOCA4IDMgMTctMThtLTcgMGg3djciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3MTMxZCIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgICA8L3N2Zz4KICAgIDwvZGl2PgogICAgPGRpdiBjbGFzcz0iY2FsYy1icmFuZC1jb3B5Ij48ZGl2IGNsYXNzPSJicmFuZCI+QklHIFdIQUxFIDxzcGFuPkZVVFVSRVM8L3NwYW4+PC9kaXY+CiAgICA8ZGl2IGNsYXNzPSJzdWIiPlBSTyBNT05FWSBNQU5BR0VNRU5UPC9kaXY+PC9kaXY+CiAgIDwvZGl2PgogIAo8L2hlYWRlcj4KCjwhLS0gUEFHRSAxIC0tPgoKPHNlY3Rpb24gY2xhc3M9InBhZ2UgYWN0aXZlIiBpZD0icGFnZTEiPgoKICA8ZGl2IGNsYXNzPSJwYWdlMS10b3AiPgogICAgPGJ1dHRvbiBjbGFzcz0ibWVudS1idXR0b24gbWVudS1vcGVuIgogICAgICBhcmlhLWxhYmVsPSJPcGVuIFRyYWRlIERldGFpbHMiPuKLrjwvYnV0dG9uPgogIDwvZGl2PgoKICA8ZGl2IGNsYXNzPSJwYW5lbCI+CgogICAgPGRpdiBjbGFzcz0ibGFiZWwiPgogICAgICBBY2NvdW50IEJhbGFuY2UgKFVTRFQpCiAgICA8L2Rpdj4KCiAgICA8ZGl2IGNsYXNzPSJpbnB1dHJvdyI+CiAgICAgIDxzcGFuIGNsYXNzPSJjdXJyZW5jeSI+JDwvc3Bhbj4KCiAgICAgIDxpbnB1dAogICAgICAgIGlkPSJiYWxhbmNlIgogICAgICAgIHR5cGU9InRleHQiCiAgICAgICAgaW5wdXRtb2RlPSJkZWNpbWFsIgogICAgICAgIHZhbHVlPSIwIgogICAgICAgIGF1dG9jb21wbGV0ZT0ib2ZmIj4KICAgIDwvZGl2PgoKICA8L2Rpdj4KCiAgPGRpdiBjbGFzcz0icGFuZWwgcmVzdWx0Ym94Ij4KCiAgICA8ZGl2IGNsYXNzPSJsYWJlbCI+CiAgICAgIFJpc2sgQW1vdW50IHBlciBUcmFkZQogICAgPC9kaXY+CgogICAgPGRpdiBjbGFzcz0iYmlnIiBpZD0icmlza0Ftb3VudCI+CiAgICAgICQwLjAwCiAgICA8L2Rpdj4KCiAgPC9kaXY+CgogIDxkaXYgY2xhc3M9Im11dGVkIj4KICAgIEVudGVyIHlvdXIgYWNjb3VudCBiYWxhbmNlIHRvIGNhbGN1bGF0ZSB5b3VyIHRyYWRlIHJpc2sgYW1vdW50LgogIDwvZGl2PgoKICA8YnV0dG9uIGNsYXNzPSJwcmltYXJ5IiBpZD0ibmV4dFBhZ2UiPgogICAgTkVYVCDihpIKICA8L2J1dHRvbj4KCjwvc2VjdGlvbj4KCjwhLS0gUEFHRSAyIC0tPgoKPHNlY3Rpb24gY2xhc3M9InBhZ2UiIGlkPSJwYWdlMiI+CgogIDxkaXYgY2xhc3M9InBhZ2UxLXRvcCI+CiAgICA8YnV0dG9uIGNsYXNzPSJtZW51LWJ1dHRvbiBtZW51LW9wZW4iCiAgICAgIGFyaWEtbGFiZWw9Ik9wZW4gVHJhZGUgRGV0YWlscyI+4ouuPC9idXR0b24+CiAgPC9kaXY+CgogIDxkaXYgY2xhc3M9InBhbmVsIj4KCiAgICA8ZGl2IGNsYXNzPSJsYWJlbCI+CiAgICAgIFN0YXJ0aW5nIFN0YWtlIChVU0RUKQogICAgPC9kaXY+CgogICAgPGRpdiBjbGFzcz0ic3Rha2Utcm93Ij4KICAgICAgPHNwYW4gY2xhc3M9ImN1cnJlbmN5Ij4kPC9zcGFuPgoKICAgICAgPGlucHV0CiAgICAgICAgaWQ9InN0YXJ0IgogICAgICAgIHR5cGU9InRleHQiCiAgICAgICAgaW5wdXRtb2RlPSJkZWNpbWFsIgogICAgICAgIHZhbHVlPSIwLjAwIj4KICAgIDwvZGl2PgoKICA8L2Rpdj4KCiAgPGRpdiBjbGFzcz0icGFuZWwgbmV4dCI+CgogICAgPGRpdiBjbGFzcz0ibGFiZWwiPgogICAgICBOZXh0IFRyYWRlIFN0YWtlCiAgICA8L2Rpdj4KCiAgICA8ZGl2IGNsYXNzPSJ2IiBpZD0ibmV4dCI+CiAgICAgICQwLjAwCiAgICA8L2Rpdj4KCiAgICA8ZGl2IGNsYXNzPSJyciI+CiAgICAgIFJJU0sgOiBSRVdBUkQgJm5ic3A7IDxzcGFuIGlkPSJyckRpc3BsYXkiPjEgOiAyPC9zcGFuPgogICAgPC9kaXY+CgogIDwvZGl2PgoKICA8ZGl2IGNsYXNzPSJtZXRyaWNzIj4KCiAgICA8ZGl2IGNsYXNzPSJwYW5lbCBtZXRyaWMiPgoKICAgICAgPGRpdiBjbGFzcz0ibGFiZWwiPgogICAgICAgIFJlY292ZXJ5IExvc3MKICAgICAgPC9kaXY+CgogICAgICA8ZGl2IGNsYXNzPSJ2IiBpZD0icmVjb3ZlcnkiPgogICAgICAgICQwLjAwCiAgICAgIDwvZGl2PgoKICAgIDwvZGl2PgoKICAgIDxkaXYgY2xhc3M9InBhbmVsIG1ldHJpYyI+CgogICAgICA8ZGl2IGNsYXNzPSJsYWJlbCI+CiAgICAgICAgOTAlIFByb2ZpdCBUYXJnZXQKICAgICAgPC9kaXY+CgogICAgICA8ZGl2IGNsYXNzPSJ2IGdvbGQiIGlkPSJ0YXJnZXQiPgogICAgICAgICQwLjAwCiAgICAgIDwvZGl2PgoKICAgIDwvZGl2PgoKICA8L2Rpdj4KCiAgPGRpdiBjbGFzcz0iYWN0aW9ucyI+CgogICAgPGJ1dHRvbiBjbGFzcz0id2luIiBpZD0id2luIj4KICAgICAg4pyTIFdJTgogICAgPC9idXR0b24+CgogICAgPGJ1dHRvbiBjbGFzcz0ibG9zcyIgaWQ9Imxvc3MiPgogICAgICDinJUgTE9TUwogICAgPC9idXR0b24+CgogIDwvZGl2PgoKICA8ZGl2IGNsYXNzPSJwYW5lbCI+CgogICAgPGRpdiBjbGFzcz0ibGFiZWwiPgogICAgICBUb3RhbCBSZXN1bHQKICAgIDwvZGl2PgoKICAgIDxkaXYgY2xhc3M9InJlc3VsdCI+CgogICAgICA8ZGl2IGNsYXNzPSJhbW91bnQiIGlkPSJ0b3RhbCI+CiAgICAgICAgJDAuMDAKICAgICAgPC9kaXY+CgogICAgICA8ZGl2IGNsYXNzPSJzdGF0dXMiIGlkPSJzdGF0dXMiPgogICAgICAgIEJSRUFLIEVWRU4KICAgICAgPC9kaXY+CgogICAgPC9kaXY+CgogIDwvZGl2PgoKICA8ZGl2IGNsYXNzPSJwYW5lbCBoaXN0b3J5Ij4KCiAgICA8ZGl2IGNsYXNzPSJoaXN0b3J5LWhlYWQiPgoKICAgICAgPGRpdiBjbGFzcz0ibGFiZWwiPgogICAgICAgIFRyYWRlIEhpc3RvcnkKICAgICAgPC9kaXY+CgogICAgICA8ZGl2IGNsYXNzPSJsYWJlbCIgaWQ9ImNvdW50Ij4KICAgICAgICAwIFRSQURFUwogICAgICA8L2Rpdj4KCiAgICA8L2Rpdj4KCiAgICA8ZGl2IGNsYXNzPSJoaXN0b3J5LWxpc3QiIGlkPSJoaXN0b3J5Ij4KCiAgICAgIDxkaXYgY2xhc3M9Im11dGVkIiBzdHlsZT0idGV4dC1hbGlnbjpjZW50ZXI7cGFkZGluZzoxMHB4Ij4KICAgICAgICBObyB0cmFkZXMgeWV0CiAgICAgIDwvZGl2PgoKICAgIDwvZGl2PgoKICA8L2Rpdj4KCiAgPGRpdiBjbGFzcz0iZm9vdGVyIj4KCiAgICA8ZGl2IGNsYXNzPSJub3RlIj4KICAgICAgCiAgICA8L2Rpdj4KCiAgICA8YnV0dG9uIGNsYXNzPSJzbWFsbGJ0biIgaWQ9InJlc2V0Ij4KICAgICAgUkVTRVQgQUxMCiAgICA8L2J1dHRvbj4KCiAgPC9kaXY+CgogIDxkaXYgY2xhc3M9Im5hdnJvdyI+CgogICAgPGJ1dHRvbiBjbGFzcz0ic2Vjb25kYXJ5IiBpZD0iYmFja1BhZ2UiPgogICAgICDihpAgQkFDSwogICAgPC9idXR0b24+CgogICAgPGJ1dHRvbiBjbGFzcz0icHJpbWFyeSIgaWQ9Im5ld1Nlc3Npb24iPgogICAgICBORVcgU0VTU0lPTgogICAgPC9idXR0b24+CgogIDwvZGl2PgoKPC9zZWN0aW9uPgoKPC9tYWluPgoKPCEtLSBUUkFERSBERVRBSUxTIEZVTEwgU0NSRUVOIFZJRVcgLS0+Cgo8ZGl2IGNsYXNzPSJkZXRhaWxzLW92ZXJsYXkiIGlkPSJkZXRhaWxzT3ZlcmxheSIKICAgICBhcmlhLWhpZGRlbj0idHJ1ZSI+CgogIDxkaXYgY2xhc3M9ImRldGFpbHMtdmlldyI+CgogICAgPGRpdiBjbGFzcz0iZGV0YWlscy12aWV3LXRvcCI+CgogICAgICA8ZGl2IGNsYXNzPSJkZXRhaWxzLXRpdGxlIj4KICAgICAgICBUUkFERSBERVRBSUxTCiAgICAgIDwvZGl2PgoKICAgICAgPGJ1dHRvbiBjbGFzcz0iZGV0YWlscy1jbG9zZSIgaWQ9ImRldGFpbHNDbG9zZSIKICAgICAgICBhcmlhLWxhYmVsPSJDbG9zZSBUcmFkZSBEZXRhaWxzIj4KICAgICAgICDinJUKICAgICAgPC9idXR0b24+CgogICAgPC9kaXY+CgogICAgPGRpdiBjbGFzcz0icnItc3dpdGNoLWxhYmVsIj5TRUxFQ1QgUklTSyA6IFJFV0FSRDwvZGl2PgogICAgPGRpdiBjbGFzcz0icnItc3dpdGNoZXIiIGlkPSJyclN3aXRjaGVyIj4KICAgICAgPGJ1dHRvbiB0eXBlPSJidXR0b24iIGNsYXNzPSJyci1vcHRpb24iIGRhdGEtcnI9IjEiPjE6MTwvYnV0dG9uPgogICAgICA8YnV0dG9uIHR5cGU9ImJ1dHRvbiIgY2xhc3M9InJyLW9wdGlvbiIgZGF0YS1ycj0iMS41Ij4xOjEuNTwvYnV0dG9uPgogICAgICA8YnV0dG9uIHR5cGU9ImJ1dHRvbiIgY2xhc3M9InJyLW9wdGlvbiBhY3RpdmUiIGRhdGEtcnI9IjIiPjE6MjwvYnV0dG9uPgogICAgICA8YnV0dG9uIHR5cGU9ImJ1dHRvbiIgY2xhc3M9InJyLW9wdGlvbiIgZGF0YS1ycj0iMyI+MTozPC9idXR0b24+CiAgICA8L2Rpdj4KCiAgICA8ZGl2IGNsYXNzPSJkZXRhaWwtcm93Ij4KCiAgICAgIDxzcGFuIGNsYXNzPSJkZXRhaWwtbmFtZSBkZXRhaWwtd2luIj4KICAgICAgICBXSU4KICAgICAgPC9zcGFuPgoKICAgICAgPHNwYW4gY2xhc3M9ImRldGFpbC12YWx1ZSBkZXRhaWwtd2luIiBpZD0idGFrZVByb2ZpdERldGFpbCI+CiAgICAgICAgMjAwJSBUQUtFLVBST0ZJVCBUQVJHRVQKICAgICAgPC9zcGFuPgoKICAgIDwvZGl2PgoKICAgIDxkaXYgY2xhc3M9ImRldGFpbC1yb3ciPgoKICAgICAgPHNwYW4gY2xhc3M9ImRldGFpbC1uYW1lIGRldGFpbC1sb3NzIj4KICAgICAgICBMT1NTCiAgICAgIDwvc3Bhbj4KCiAgICAgIDxzcGFuIGNsYXNzPSJkZXRhaWwtdmFsdWUgZGV0YWlsLWxvc3MiIGlkPSJzdG9wTG9zc0RldGFpbCI+CiAgICAgICAgMTAwJSBTVE9QLUxPU1MKICAgICAgPC9zcGFuPgoKICAgIDwvZGl2PgoKICAgIDxkaXYgY2xhc3M9ImRldGFpbC1yb3ciPgoKICAgICAgPHNwYW4gY2xhc3M9ImRldGFpbC1uYW1lIGRldGFpbC1nb2xkIj4KICAgICAgICBMRVZFUkFHRQogICAgICA8L3NwYW4+CgogICAgICA8c3BhbiBjbGFzcz0iZGV0YWlsLXZhbHVlIGRldGFpbC1nb2xkIj4KICAgICAgICBVU0UgNDB4IE9SIDUweAogICAgICA8L3NwYW4+CgogICAgPC9kaXY+CgogIDwvZGl2PgoKPC9kaXY+Cgo8c2NyaXB0PgoKY29uc3QgJCA9IGlkID0+IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGlkKTsKCmNvbnN0IG1vbmV5ID0gbiA9PgogICckJyArIChOdW1iZXIuaXNGaW5pdGUobikgPyBuIDogMCkudG9GaXhlZCgyKTsKCmNvbnN0IG51bSA9IHYgPT4KICBOdW1iZXIoU3RyaW5nKHYpLnRyaW0oKS5yZXBsYWNlKCcsJywgJy4nKSk7CgoKbGV0IHN0YXJ0ID0gMDsKbGV0IHJlY292ZXJ5ID0gMDsKbGV0IHRvdGFsID0gMDsKbGV0IGN1cnJlbnQgPSAwOwpsZXQgdHJhZGVzID0gW107CmxldCBzZWxlY3RlZFJSID0gMjsKY29uc3QgUkVDT1ZFUllfUFJPRklUX0ZBQ1RPUiA9IDEuOTsgLy8gUmVjb3ZlciAxMDAlIG9mIGxvc3NlcyArIDkwJSBleHRyYSBwcm9maXQKCmZ1bmN0aW9uIGZvcm1hdFJSKHZhbHVlKSB7CiAgcmV0dXJuIE51bWJlci5pc0ludGVnZXIodmFsdWUpID8gU3RyaW5nKHZhbHVlKSA6IFN0cmluZyh2YWx1ZSk7Cn0KCmZ1bmN0aW9uIHVwZGF0ZVJSRGlzcGxheSgpIHsKICBjb25zdCByclRleHQgPSAnMSA6ICcgKyBmb3JtYXRSUihzZWxlY3RlZFJSKTsKICAkKCdyckRpc3BsYXknKS50ZXh0Q29udGVudCA9IHJyVGV4dDsKICAkKCd0YWtlUHJvZml0RGV0YWlsJykudGV4dENvbnRlbnQgPSAoc2VsZWN0ZWRSUiAqIDEwMCkudG9GaXhlZCgwKSArICclIFRBS0UtUFJPRklUIFRBUkdFVCc7CiAgJCgnc3RvcExvc3NEZXRhaWwnKS50ZXh0Q29udGVudCA9ICcxMDAlIFNUT1AtTE9TUyc7CiAgZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgnLnJyLW9wdGlvbicpLmZvckVhY2goYnV0dG9uID0+IHsKICAgIGJ1dHRvbi5jbGFzc0xpc3QudG9nZ2xlKCdhY3RpdmUnLCBOdW1iZXIoYnV0dG9uLmRhdGFzZXQucnIpID09PSBzZWxlY3RlZFJSKTsKICB9KTsKfQoKZnVuY3Rpb24gc2VsZWN0UlIodmFsdWUpIHsKICBzZWxlY3RlZFJSID0gdmFsdWU7CiAgY3VycmVudCA9IHJlY292ZXJ5ID4gMCA/IChyZWNvdmVyeSAqIFJFQ09WRVJZX1BST0ZJVF9GQUNUT1IgLyBzZWxlY3RlZFJSKSA6IHN0YXJ0OwogIHVwZGF0ZVJSRGlzcGxheSgpOwogIHJlbmRlcigpOwp9CgoKLyogVFJBREUgREVUQUlMUyBPUEVOIEFORCBDTE9TRSAqLwoKZnVuY3Rpb24gb3BlblRyYWRlRGV0YWlscygpIHsKICAkKCdkZXRhaWxzT3ZlcmxheScpLmNsYXNzTGlzdC5hZGQoJ3Nob3cnKTsKICAkKCdkZXRhaWxzT3ZlcmxheScpLnNldEF0dHJpYnV0ZSgnYXJpYS1oaWRkZW4nLCAnZmFsc2UnKTsKfQoKZnVuY3Rpb24gY2xvc2VUcmFkZURldGFpbHMoKSB7CiAgJCgnZGV0YWlsc092ZXJsYXknKS5jbGFzc0xpc3QucmVtb3ZlKCdzaG93Jyk7CiAgJCgnZGV0YWlsc092ZXJsYXknKS5zZXRBdHRyaWJ1dGUoJ2FyaWEtaGlkZGVuJywgJ3RydWUnKTsKfQoKLyogVEhSRUUgRE9UIEJVVFRPTlMgT04gQk9USCBQQUdFUyAqLwoKZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgnLm1lbnUtb3BlbicpLmZvckVhY2goYnV0dG9uID0+IHsKICBidXR0b24uYWRkRXZlbnRMaXN0ZW5lcignY2xpY2snLCBvcGVuVHJhZGVEZXRhaWxzKTsKfSk7CgovKiBDSEFOR0UgUklTSyA6IFJFV0FSRCBGUk9NIFRIRSBUUkFERSBERVRBSUxTIFZJRVcgKi8KZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgnLnJyLW9wdGlvbicpLmZvckVhY2goYnV0dG9uID0+IHsKICBidXR0b24uYWRkRXZlbnRMaXN0ZW5lcignY2xpY2snLCAoKSA9PiBzZWxlY3RSUihOdW1iZXIoYnV0dG9uLmRhdGFzZXQucnIpKSk7Cn0pOwoKLyogQ0xPU0UgQlVUVE9OICovCgokKCdkZXRhaWxzQ2xvc2UnKS5hZGRFdmVudExpc3RlbmVyKCdjbGljaycsIGNsb3NlVHJhZGVEZXRhaWxzKTsKCi8qIENMT1NFIFdIRU4gQ0xJQ0tJTkcgT1VUU0lERSBUSEUgREVUQUlMUyBQQU5FTCAqLwoKJCgnZGV0YWlsc092ZXJsYXknKS5hZGRFdmVudExpc3RlbmVyKCdjbGljaycsIGV2ZW50ID0+IHsKICBpZiAoZXZlbnQudGFyZ2V0ID09PSAkKCdkZXRhaWxzT3ZlcmxheScpKSB7CiAgICBjbG9zZVRyYWRlRGV0YWlscygpOwogIH0KfSk7CgovKiBFU0NBUEUgS0VZIENMT1NFICovCgpkb2N1bWVudC5hZGRFdmVudExpc3RlbmVyKCdrZXlkb3duJywgZXZlbnQgPT4gewogIGlmIChldmVudC5rZXkgPT09ICdFc2NhcGUnKSB7CiAgICBjbG9zZVRyYWRlRGV0YWlscygpOwogIH0KfSk7CgoKLyogU0hPVyBQQUdFICovCgpmdW5jdGlvbiBzaG93UGFnZSh3aGljaCkgewoKICAkKCdwYWdlMScpLmNsYXNzTGlzdC50b2dnbGUoJ2FjdGl2ZScsIHdoaWNoID09PSAxKTsKCiAgJCgncGFnZTInKS5jbGFzc0xpc3QudG9nZ2xlKCdhY3RpdmUnLCB3aGljaCA9PT0gMik7CgogIHdpbmRvdy5zY3JvbGxUbygwLCAwKTsKCn0KCgovKiBVUERBVEUgUklTSyBBTU9VTlQgKi8KCmZ1bmN0aW9uIHVwZGF0ZVJpc2soKSB7CgogIGNvbnN0IGIgPSBudW0oJCgnYmFsYW5jZScpLnZhbHVlKTsKCiAgJCgncmlza0Ftb3VudCcpLnRleHRDb250ZW50ID0KICAgIG1vbmV5KE51bWJlci5pc0Zpbml0ZShiKSAmJiBiID4gMCA/IGIgKiAwLjAyIDogMCk7Cgp9CgoKLyogUkVOREVSIENBTENVTEFUSU9OUyAqLwoKZnVuY3Rpb24gcmVuZGVyKCkgewoKICAkKCduZXh0JykudGV4dENvbnRlbnQgPSBtb25leShjdXJyZW50KTsKCiAgJCgncmVjb3ZlcnknKS50ZXh0Q29udGVudCA9IG1vbmV5KHJlY292ZXJ5KTsKCiAgJCgndGFyZ2V0JykudGV4dENvbnRlbnQgPSBtb25leShyZWNvdmVyeSAqIDAuOSk7CgoKICAkKCd0b3RhbCcpLnRleHRDb250ZW50ID0KICAgICh0b3RhbCA+IDAgPyAnKycgOiAnJykgKyBtb25leSh0b3RhbCk7CgoKICAkKCd0b3RhbCcpLnN0eWxlLmNvbG9yID0KICAgIHRvdGFsID4gMCA/ICd2YXIoLS1ncmVlbiknIDoKICAgIHRvdGFsIDwgMCA/ICd2YXIoLS1yZWQpJyA6ICd3aGl0ZSc7CgoKICAkKCdzdGF0dXMnKS50ZXh0Q29udGVudCA9CiAgICB0b3RhbCA+IDAgPyAnUFJPRklUJyA6CiAgICB0b3RhbCA8IDAgPyAnTE9TUycgOiAnQlJFQUsgRVZFTic7CgoKICAkKCdzdGF0dXMnKS5zdHlsZS5jb2xvciA9CiAgICB0b3RhbCA+IDAgPyAndmFyKC0tZ3JlZW4pJyA6CiAgICB0b3RhbCA8IDAgPyAndmFyKC0tcmVkKScgOiAndmFyKC0tbXV0ZWQpJzsKCgogICQoJ2NvdW50JykudGV4dENvbnRlbnQgPSB0cmFkZXMubGVuZ3RoICsgJyBUUkFERVMnOwoKCiAgJCgnaGlzdG9yeScpLmlubmVySFRNTCA9IHRyYWRlcy5sZW5ndGgKCiAgICA/IHRyYWRlcy5zbGljZSgpLnJldmVyc2UoKS5tYXAodCA9PgoKICAgICAgYDxkaXYgY2xhc3M9InRyYWRlIj4KCiAgICAgICAgPHNwYW4+IyR7dC5ufTwvc3Bhbj4KCiAgICAgICAgPHNwYW4+JHt0Lm91dGNvbWV9PC9zcGFuPgoKICAgICAgICA8c3Bhbj4ke21vbmV5KHQuc3Rha2UpfTwvc3Bhbj4KCiAgICAgICAgPHNwYW4gY2xhc3M9IiR7dC5vdXRjb21lID09PSAnV0lOJyA/ICd3aW4tdCcgOiAnbG9zcy10J30iPgoKICAgICAgICAgICR7dC5vdXRjb21lID09PSAnV0lOJyA/ICcrJyA6ICcnfSR7bW9uZXkodC5wbmwpfQoKICAgICAgICA8L3NwYW4+CgogICAgICA8L2Rpdj5gCgogICAgKS5qb2luKCcnKQoKICAgIDogJzxkaXYgY2xhc3M9Im11dGVkIiBzdHlsZT0idGV4dC1hbGlnbjpjZW50ZXI7cGFkZGluZzoxMHB4Ij5ObyB0cmFkZXMgeWV0PC9kaXY+JzsKCn0KCgovKiBDTEVBUiBJTklUSUFMIFpFUk8gV0hFTiBCQUxBTkNFIEZJRUxEIElTIEZPQ1VTRUQgKi8KCiQoJ2JhbGFuY2UnKS5hZGRFdmVudExpc3RlbmVyKCdmb2N1cycsICgpID0+IHsKCiAgaWYgKCQoJ2JhbGFuY2UnKS52YWx1ZSA9PT0gJzAnKSB7CgogICAgJCgnYmFsYW5jZScpLnZhbHVlID0gJyc7CgogICAgdXBkYXRlUmlzaygpOwoKICB9Cgp9KTsKCgokKCdiYWxhbmNlJykuYWRkRXZlbnRMaXN0ZW5lcignaW5wdXQnLCB1cGRhdGVSaXNrKTsKCgovKiBORVhUIFBBR0UgKi8KCiQoJ25leHRQYWdlJykub25jbGljayA9ICgpID0+IHsKCiAgY29uc3QgYiA9IG51bSgkKCdiYWxhbmNlJykudmFsdWUpOwoKICBpZiAoIU51bWJlci5pc0Zpbml0ZShiKSB8fCBiIDw9IDApIHsKCiAgICBwYXJlbnQuYndBbGVydCgnUGxlYXNlIGVudGVyIGFuIGFjY291bnQgYmFsYW5jZSBncmVhdGVyIHRoYW4gMC4nLCdJbnZhbGlkIGJhbGFuY2UnKTsKCiAgICAkKCdiYWxhbmNlJykuZm9jdXMoKTsKCiAgICByZXR1cm47CgogIH0KCiAgc3RhcnQgPSBiICogMC4wMjsKCiAgY3VycmVudCA9IHN0YXJ0OwoKICByZWNvdmVyeSA9IDA7CgogIHRvdGFsID0gMDsKCiAgdHJhZGVzID0gW107CgogICQoJ3N0YXJ0JykudmFsdWUgPSBzdGFydC50b0ZpeGVkKDIpOwoKICByZW5kZXIoKTsKCiAgc2hvd1BhZ2UoMik7Cgp9OwoKCi8qIEJBQ0sgUEFHRSAqLwoKJCgnYmFja1BhZ2UnKS5vbmNsaWNrID0gKCkgPT4gewoKICBzaG93UGFnZSgxKTsKCn07CgoKLyogTUFOVUFMIFNUQVJUSU5HIFNUQUtFIEFESlVTVE1FTlQgKi8KCiQoJ3N0YXJ0JykuYWRkRXZlbnRMaXN0ZW5lcignaW5wdXQnLCBlID0+IHsKCiAgY29uc3QgbiA9IG51bShlLnRhcmdldC52YWx1ZSk7CgogIGlmIChOdW1iZXIuaXNGaW5pdGUobikgJiYgbiA+IDApIHsKCiAgICBzdGFydCA9IG47CgogICAgaWYgKCF0cmFkZXMubGVuZ3RoKSB7CgogICAgICBjdXJyZW50ID0gc3RhcnQ7CgogICAgICByZW5kZXIoKTsKCiAgICB9CgogIH0KCn0pOwoKCi8qIFdJTiAqLwoKJCgnd2luJykub25jbGljayA9ICgpID0+IHsKCiAgaWYgKGN1cnJlbnQgPD0gMCkgcmV0dXJuOwoKICBjb25zdCBzdGFrZSA9IGN1cnJlbnQ7CgogIGNvbnN0IHBubCA9IHN0YWtlICogc2VsZWN0ZWRSUjsKCiAgdG90YWwgKz0gcG5sOwoKICB0cmFkZXMucHVzaCh7CgogICAgbjogdHJhZGVzLmxlbmd0aCArIDEsCgogICAgb3V0Y29tZTogJ1dJTicsCgogICAgc3Rha2UsCgogICAgcG5sCgogIH0pOwoKICByZWNvdmVyeSA9IDA7CgogIGN1cnJlbnQgPSBzdGFydDsKCiAgcmVuZGVyKCk7Cgp9OwoKCi8qIExPU1MgKi8KCiQoJ2xvc3MnKS5vbmNsaWNrID0gKCkgPT4gewoKICBpZiAoY3VycmVudCA8PSAwKSByZXR1cm47CgogIGNvbnN0IHN0YWtlID0gY3VycmVudDsKCiAgdG90YWwgLT0gc3Rha2U7CgogIHRyYWRlcy5wdXNoKHsKCiAgICBuOiB0cmFkZXMubGVuZ3RoICsgMSwKCiAgICBvdXRjb21lOiAnTE9TUycsCgogICAgc3Rha2UsCgogICAgcG5sOiAtc3Rha2UKCiAgfSk7CgogIHJlY292ZXJ5ICs9IHN0YWtlOwoKICBjdXJyZW50ID0gcmVjb3ZlcnkgKiBSRUNPVkVSWV9QUk9GSVRfRkFDVE9SIC8gc2VsZWN0ZWRSUjsKCiAgcmVuZGVyKCk7Cgp9OwoKCi8qIFJFU0VUIEFMTCAqLwoKJCgncmVzZXQnKS5vbmNsaWNrID0gKCkgPT4gewoKICByZWNvdmVyeSA9IDA7CgogIHRvdGFsID0gMDsKCiAgY3VycmVudCA9IHN0YXJ0OwoKICB0cmFkZXMgPSBbXTsKCiAgcmVuZGVyKCk7Cgp9OwoKCi8qIE5FVyBTRVNTSU9OICovCgokKCduZXdTZXNzaW9uJykub25jbGljayA9IGFzeW5jICgpID0+IHsKCiAgaWYgKGF3YWl0IHBhcmVudC5id0NvbmZpcm0oJ1JldHVybiB0byB0aGUgYmFsYW5jZSBwYWdlPyBZb3VyIGN1cnJlbnQgdHJhZGUgaGlzdG9yeSB3aWxsIGJlIGNsZWFyZWQgd2hlbiB5b3UgcHJlc3MgTkVYVC4nLCdTdGFydCBhIG5ldyBzZXNzaW9uPycpKSB7CgogICAgc2hvd1BhZ2UoMSk7CgogIH0KCn07CgoKLyogSU5JVElBTCBESVNQTEFZICovCgpyZW5kZXIoKTsKCnVwZGF0ZVJpc2soKTsKCgo8L3NjcmlwdD4KCjwvYm9keT4KPC9odG1sPgo=";
+ window.MONEY_MANAGEMENT_PAYLOAD=payload;
+})();
+</script>
+
+<div id="bwModal" class="bw-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bwModalTitle">
+ <div class="bw-modal">
+  <div class="bw-modal-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#bw-whale"/></svg></div>
+  <div class="bw-modal-kicker">BIG WHALE FUTURES</div>
+  <h3 id="bwModalTitle">Notice</h3>
+  <p id="bwModalMessage" class="bw-modal-message"></p>
+  <div class="bw-modal-actions">
+   <button type="button" id="bwModalCancel" class="bw-cancel" style="display:none">CANCEL</button>
+   <button type="button" id="bwModalOk" class="bw-ok">OK, GOT IT</button>
+  </div>
+ </div>
+</div>
+
+<script>
+(function(){
+ const overlay=document.getElementById('bwModal');
+ const title=document.getElementById('bwModalTitle');
+ const message=document.getElementById('bwModalMessage');
+ const ok=document.getElementById('bwModalOk');
+ const cancel=document.getElementById('bwModalCancel');
+ let finish=null;
+ function show(text,heading,ask){
+  title.textContent=heading|| (ask?'Please confirm':'Notice');
+  message.textContent=String(text);
+  cancel.style.display=ask?'block':'none';
+  ok.textContent=ask?'CONFIRM':'OK, GOT IT';
+  overlay.classList.add('open');
+  return new Promise(resolve=>{finish=resolve;ok.focus();});
+ }
+ function close(value){overlay.classList.remove('open');if(finish){const done=finish;finish=null;done(value);}}
+ ok.addEventListener('click',()=>close(true));
+ cancel.addEventListener('click',()=>close(false));
+ overlay.addEventListener('click',e=>{if(e.target===overlay&&!cancel.style.display.includes('none'))close(false);});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))close(false);});
+ window.bwAlert=(text,heading)=>show(text,heading,false);
+ window.bwConfirm=(text,heading)=>show(text,heading,true);
+})();
+</script>
+</body>
+</html>
